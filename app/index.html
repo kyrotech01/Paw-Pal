@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Paw &amp; Pal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+ </head>
+ <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+   <defs>
+    <symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="12" cy="15.5" rx="5.2" ry="4.3" /><circle cx="5.3" cy="10.2" r="2.2" /><circle cx="9.3" cy="6" r="2.3" /><circle cx="14.7" cy="6" r="2.3" /><circle cx="18.7" cy="10.2" r="2.2" /></symbol>
+    <symbol id="i-bone" viewBox="0 0 24 24"><path d="M7 4.5a2.5 2.5 0 0 0-3.5 3.5L4.7 9.1 14.9 19.3l1.2-1.2-.6-.6a2.5 2.5 0 0 0 3.5-3.5 2.5 2.5 0 0 0-3.5-3.5l-.6-.6z" /></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.5s6.5 7 6.5 12a6.5 6.5 0 0 1-13 0c0-5 6.5-12 6.5-12z" /></symbol>
+    <symbol id="i-sack" viewBox="0 0 24 24"><path d="M9 3h6l1 3c2.6 1.5 4 4 4 7.5C20 18 17 21 12 21s-8-3-8-7.5C4 10 5.4 7.5 8 6z" /></symbol>
+    <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /></symbol>
+    <symbol id="i-bed" viewBox="0 0 24 24"><rect x="2" y="12" width="20" height="6" rx="2" /><path d="M4 12V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5z" /></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L20 8H6.2" /><circle cx="9.5" cy="19.5" r="1.4" /><circle cx="17" cy="19.5" r="1.4" /></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.8" /><path d="M20 20l-4.3-4.3" /></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z" /><circle cx="12" cy="9.8" r="2.3" /></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z" /><path d="M9 12l2 2 4-4" /></symbol>
+    <symbol id="i-plus-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 8v8M8 12h8" /></symbol>
+    <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z" /><path d="M9 20v-6h6v6" /></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 14l2-5h12l2 5v4H4z" /><circle cx="7.5" cy="17.5" r="1.2" /><circle cx="16.5" cy="17.5" r="1.2" /></symbol>
+    <symbol id="i-scissor" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.6" /><circle cx="6" cy="17" r="2.6" /><path d="M8 8.5L20 18M8 15.5L20 6" /></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z" /></symbol>
+    <symbol id="i-syringe" viewBox="0 0 24 24"><path d="M18 2l4 4M15 5l4 4M3 21l3.5-.5L18 8l-3-3L3.5 17.5z" /><path d="M11 9l4 4" /></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" /><path d="M10 20.5a2 2 0 0 0 4 0" /></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4" /><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" /></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9" /><path d="M4 9h16v11H4z" /><path d="M9 20v-6h6v6" /></symbol>
+   </defs>
+  </svg>
+
+  <div class="phone" id="phone">
+   <header class="site-header">
+    <div class="site-header-in">
+     <button class="brand" data-go="home" aria-label="Paw and Pal home"><span class="brand-mark"><svg viewBox="0 0 24 24"><use href="#i-paw" /></svg></span>Paw &amp; Pal</button>
+     <nav class="site-nav" aria-label="Main navigation">
+      <button class="on" data-go="home">Home</button><button data-go="pets">Pets</button><button data-go="sellers">Sellers</button><button data-go="shop">Shop</button><button data-go="care">Care</button><button data-go="health">Health</button>
+     </nav>
+     <button class="site-cart" data-go="cart" aria-label="Open cart"><svg class="i"><use href="#i-cart" /></svg><span class="n" id="siteCartN" style="display:none">0</span></button>
+    </div>
+   </header>
+   <div class="toast" id="toast">
+    <svg class="i"><use href="#i-check" /></svg>
+    <span id="toastTxt">Done</span>
+   </div>
+
+   <main class="screens">
+
+    <!-- HOME -->
+    <section class="view on" id="v-home">
+     <div class="top up">
+      <div>
+       <div class="hi">Good morning</div>
+       <h1>Pawan</h1>
+      </div>
+      <button class="iconbtn" aria-label="Notifications">
+       <svg class="i"><use href="#i-bell" /></svg>
+       <span class="dot"></span>
+      </button>
+     </div>
+
+     <button class="search up" data-go="pets" data-focus="1" style="animation-delay:.04s">
+      <svg class="i" style="width:20px;height:20px"><use href="#i-search" /></svg>
+      <span>Search breed, city or pet type</span>
+     </button>
+
+     <div class="hero-card up" style="animation-delay:.08s">
+      <span class="ring"></span><span class="ring r2"></span>
+      <div class="eyebrow">Find your next companion</div>
+      <h2>Buy, adopt or meet a breeder near you</h2>
+      <p>Verified sellers across Visakhapatnam, with photos and vaccination details.</p>
+      <div class="btns">
+       <button class="btn" data-go="pets">Browse pets <svg class="i" style="width:18px;height:18px"><use href="#i-arrow" /></svg></button>
+       <button class="ghost" data-sell="1">List a pet</button>
+      </div>
+     </div>
+
+     <div class="quick up" style="animation-delay:.12s">
+      <button class="q-btn" data-filter="sale"><span class="qi" style="background:#d7f1e6;color:#0d4a43"><svg class="i"><use href="#i-paw" /></svg></span>Buy</button>
+      <button class="q-btn" data-filter="adopt"><span class="qi" style="background:#fff1c2;color:#7a5300"><svg class="i"><use href="#i-heart" /></svg></span>Adopt</button>
+      <button class="q-btn" data-go="sellers"><span class="qi" style="background:#d6eafc;color:#1d4f80"><svg class="i"><use href="#i-store" /></svg></span>Sellers</button>
+      <button class="q-btn" data-go="shop"><span class="qi" style="background:#ffe3d9;color:#b8421f"><svg class="i"><use href="#i-sack" /></svg></span>Shop</button>
+     </div>
+
+     <div class="sec-t up"><h2>Browse by breed</h2></div>
+     <div class="hscroll up">
+      <button class="breed" data-breed="Labrador">Labrador</button>
+      <button class="breed" data-breed="Toy Poodle">Toy Poodle</button>
+      <button class="breed" data-breed="Calico">Calico</button>
+      <button class="breed" data-breed="Holland Lop">Holland Lop</button>
+      <button class="breed" data-breed="Ringneck">Ringneck</button>
+     </div>
+
+     <div class="sec-t up"><h2>Featured listings</h2><a data-go="pets">See all</a></div>
+     <div class="hscroll up" id="featured"></div>
+
+     <div class="sec-t up"><h2>Verified sellers near you</h2><a data-go="sellers">See all</a></div>
+     <div class="hscroll up" id="homeSellers"></div>
+
+     <div class="sec-t up"><h2>Your pets</h2></div>
+     <div class="pets up" style="margin-top:0">
+      <button class="pet-chip on" data-hero="bruno"><img src="https://images.pexels.com/photos/26965517/pexels-photo-26965517.jpeg" alt="">Bruno</button>
+      <button class="pet-chip" data-hero="milo"><img src="https://images.pexels.com/photos/12652942/pexels-photo-12652942.jpeg" alt="">Milo</button>
+      <button class="pet-chip" data-hero="add"><span style="width:40px;height:40px;border-radius:50%;background:var(--mint);display:grid;place-items:center;color:var(--forest)"><svg class="i" style="width:20px;height:20px"><use href="#i-plus" /></svg></span>Add pet</button>
+     </div>
+     <button class="reminder up" data-go="health">
+      <span class="dt"><svg class="i"><use href="#i-syringe" /></svg></span>
+      <div style="flex:1">
+       <b id="heroH">Bruno's rabies booster is in 12 days</b>
+       <span id="heroP">Book a home visit near Madhurawada.</span>
+      </div>
+      <svg class="i"><use href="#i-arrow" /></svg>
+     </button>
+
+     <div class="sec-t up"><h2>Pet care</h2></div>
+     <div class="care-grid up">
+      <div class="care-card" data-go="care"><b>Vet and grooming</b><span>Home visits, bathing, boarding</span></div>
+      <div class="care-card" data-go="health"><b>Health card</b><span>Vaccines and records</span></div>
+     </div>
+    </section>
+
+    <!-- PETS (main) -->
+    <section class="view" id="v-pets">
+     <div class="top">
+      <div>
+       <div class="hi">Buy, adopt or mate</div>
+       <h1>Pets</h1>
+      </div>
+     </div>
+     <label class="search">
+      <svg class="i" style="width:20px;height:20px"><use href="#i-search" /></svg>
+      <input id="petQ" placeholder="Breed, area or seller" aria-label="Search pets">
+     </label>
+     <div class="hchips" id="spChips"></div>
+     <div class="seg" id="petSeg">
+      <button class="on" data-t="all">All</button><button data-t="sale">Buy</button><button data-t="adopt">Adopt</button><button data-t="mating">Mating</button>
+     </div>
+     <div id="petList"></div>
+    </section>
+
+    <!-- SELLERS -->
+    <section class="view" id="v-sellers">
+     <div class="top">
+      <div>
+       <div class="hi">Pet shops, breeders and shelters</div>
+       <h1>Sellers</h1>
+      </div>
+     </div>
+     <button class="ghost-btn" data-account="1" style="margin:0 0 12px">Seller and admin sign in</button>
+     <div class="sell-cta">
+      <div><b>Sell your pets here</b><span>Reach buyers and adopters across the city</span></div>
+      <button data-sell="1">List a pet</button>
+     </div>
+     <div id="sellerList"></div>
+    </section>
+
+    <!-- ACCOUNT -->
+    <section class="view" id="v-account">
+     <div class="top">
+      <div>
+       <div class="hi">Shops and team access</div>
+       <h1>Account</h1>
+      </div>
+      <button class="iconbtn" data-go="sellers" aria-label="Back to sellers"><svg class="i"><use href="#i-arrow" /></svg></button>
+     </div>
+     <div id="acctBody"></div>
+    </section>
+
+    <!-- SHOP -->
+    <section class="view" id="v-shop">
+     <div class="top">
+      <div>
+       <div class="hi">Pet store</div>
+       <h1>Shop</h1>
+      </div>
+      <button class="iconbtn" data-go="cart" aria-label="Cart">
+       <svg class="i"><use href="#i-cart" /></svg>
+       <span class="n" id="cartN" style="display:none">0</span>
+      </button>
+     </div>
+     <div class="auto up">
+      <div class="ph"><svg viewBox="0 0 24 24"><use href="#i-sack" /></svg></div>
+      <div style="flex:1">
+       <strong>Chicken &amp; Rice 3kg</strong><span>Runs out in about 6 days · delivery Tue</span>
+       <div class="bar"><i data-w="72"></i></div>
+      </div>
+     </div>
+     <label class="search" style="margin-top:14px">
+      <svg class="i" style="width:20px;height:20px"><use href="#i-search" /></svg>
+      <input id="shopQ" placeholder="Search food, litter, toys" aria-label="Search products">
+     </label>
+     <div class="hchips" id="shopChips"></div>
+     <label class="auto" style="margin-top:12px;padding:12px 14px;cursor:pointer">
+      <div class="ph" style="width:44px;height:44px;border-radius:14px"><svg viewBox="0 0 24 24" style="width:22px;height:22px"><use href="#i-sack" /></svg></div>
+      <div style="flex:1"><strong style="font-size:14px">Subscribe &amp; save 10%</strong><span>On food and litter</span></div>
+      <input type="checkbox" id="subT" style="width:20px;height:20px;accent-color:#2f8f74">
+     </label>
+     <div id="shopList"></div>
+    </section>
+
+    <!-- HEALTH -->
+    <section class="view" id="v-health">
+     <div class="top">
+      <div>
+       <div class="hi">Health card</div>
+       <h1>Bruno</h1>
+      </div>
+      <button class="iconbtn" aria-label="Profile"><svg class="i"><use href="#i-user" /></svg></button>
+     </div>
+     <div class="pcard up">
+      <div class="ph"><img src="https://images.pexels.com/photos/26965517/pexels-photo-26965517.jpeg" alt="Bruno the golden retriever"></div>
+      <div>
+       <h3>Bruno</h3>
+       <div class="sub">Golden Retriever · 3 years</div>
+       <div class="sub">28 kg · Male · Microchipped</div>
+       <div class="w">2 of 3 core vaccines current</div>
+      </div>
+     </div>
+     <div class="vrow up" style="animation-delay:.08s"><div class="h"><span>Rabies</span><span class="s s-due">Due in 12 days</span></div><div class="bar"><i data-w="80"></i></div></div>
+     <div class="vrow up" style="animation-delay:.14s"><div class="h"><span>DHPP</span><span class="s s-ok">Done 14 Mar</span></div><div class="bar"><i data-w="100"></i></div></div>
+     <div class="sec-t up" style="animation-delay:.18s"><h2>Records</h2></div>
+     <div class="tl up" style="animation-delay:.2s">
+      <div class="it"><span class="dt"><svg class="i"><use href="#i-check" /></svg></span><div><b>Clinic visit, Dr. Rao</b><span>14 Mar · Vaccines and weight check</span></div></div>
+      <div class="it"><span class="dt"><svg class="i"><use href="#i-check" /></svg></span><div><b>Deworming</b><span>2 Feb · Next dose due Monday</span></div></div>
+      <div class="it"><span class="dt due"><svg class="i"><use href="#i-bell" /></svg></span><div><b>Rabies booster</b><span>Reminder set · Book a visit</span></div></div>
+     </div>
+     <button class="wide" data-go="care"><svg class="i" style="width:20px;height:20px"><use href="#i-plus-c" /></svg> Book a vet visit</button>
+    </section>
+
+    <!-- CARE -->
+    <section class="view" id="v-care">
+     <div class="top">
+      <div>
+       <div class="hi">Verified providers</div>
+       <h1>Care</h1>
+      </div>
+     </div>
+     <div id="svcList"></div>
+     <div class="feature up">
+      <div style="flex:1">
+       <b>Vaccine reminders</b>
+       <p>We remind you 7 days before a booster is due, on WhatsApp or push.</p>
+      </div>
+     </div>
+    </section>
+   </main>
+
+   <div class="cartbar" id="cartBar">
+    <div class="v"><span id="cbN">1 item</span><small id="cbT">· ₹349</small></div>
+    <button id="cbGo">View cart</button>
+   </div>
+
+   <nav class="tabbar" id="tabs">
+    <button class="tab on" data-go="home"><span class="pill"><svg class="i"><use href="#i-house" /></svg></span>Home</button>
+    <button class="tab" data-go="pets"><span class="pill"><svg class="i"><use href="#i-paw" /></svg></span>Pets</button>
+    <button class="tab" data-go="sellers"><span class="pill"><svg class="i"><use href="#i-store" /></svg></span>Sellers</button>
+    <button class="tab" data-go="shop"><span class="pill"><svg class="i"><use href="#i-sack" /></svg></span>Shop</button>
+    <button class="tab" data-go="health"><span class="pill"><svg class="i"><use href="#i-heart" /></svg></span>Health</button>
+   </nav>
+
+   <footer class="site-footer">
+    <div><a class="brand" data-go="home"><span class="brand-mark"><svg viewBox="0 0 24 24"><use href="#i-paw" /></svg></span>Paw &amp; Pal</a><p>Local pet essentials, listings and care for Visakhapatnam.</p></div>
+    <div class="footer-links"><button data-go="pets">Find a pet</button><button data-go="shop">Shop essentials</button><button data-go="care">Book pet care</button><button data-go="health">Pet health</button><button data-account="1">Seller sign in</button></div>
+    <small>Sample website · Listings, orders and bookings are demos.</small>
+   </footer>
+
+   <div class="scrim" id="scrim"></div>
+   <div class="sheet" id="sheet" role="dialog" aria-modal="true">
+    <div class="grab"></div>
+    <div id="sheetBody"></div>
+   </div>
+  </div>
+
+  <script src="main.js" defer></script>
+ </body>
+</html>
+

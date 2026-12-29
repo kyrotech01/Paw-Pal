@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Paw &amp; Pal: buy pets online from verified sellers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Telugu:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+ </head>
+ <body>
+  <!-- icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+   <defs>
+    <symbol id="i-paw" viewBox="0 0 24 24">
+     <ellipse cx="12" cy="15.5" rx="5.2" ry="4.3" /><circle cx="5.3" cy="10.2" r="2.2" /><circle cx="9.3" cy="6" r="2.3" /><circle cx="14.7" cy="6" r="2.3" /><circle cx="18.7" cy="10.2" r="2.2" />
+    </symbol>
+    <symbol id="i-bone" viewBox="0 0 24 24">
+     <path d="M7 4.5a2.5 2.5 0 0 0-3.5 3.5L4.7 9.1 14.9 19.3l1.2-1.2-.6-.6a2.5 2.5 0 0 0 3.5-3.5 2.5 2.5 0 0 0-3.5-3.5l-.6-.6z" />
+    </symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24">
+     <path d="M12 2.5s6.5 7 6.5 12a6.5 6.5 0 0 1-13 0c0-5 6.5-12 6.5-12z" />
+    </symbol>
+    <symbol id="i-sack" viewBox="0 0 24 24">
+     <path d="M9 3h6l1 3c2.6 1.5 4 4 4 7.5C20 18 17 21 12 21s-8-3-8-7.5C4 10 5.4 7.5 8 6z" />
+    </symbol>
+    <symbol id="i-ball" viewBox="0 0 24 24">
+     <circle cx="12" cy="12" r="9" />
+    </symbol>
+    <symbol id="i-bed" viewBox="0 0 24 24">
+     <rect x="2" y="12" width="20" height="6" rx="2" /><path d="M4 12V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5z" />
+    </symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24">
+     <path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L20 8H6.2" /><circle cx="9.5" cy="19.5" r="1.4" /><circle cx="17" cy="19.5" r="1.4" />
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+     <circle cx="11" cy="11" r="6.8" /><path d="M20 20l-4.3-4.3" />
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+     <path d="M12 21s-6.5-5.6-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z" /><circle cx="12" cy="9.8" r="2.3" />
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+     <path d="M5 12.5l4.5 4.5L19 7.5" />
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+     <path d="M12 5v14M5 12h14" />
+    </symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24">
+     <path d="M5 12h14" />
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+     <path d="M6 6l12 12M18 6L6 18" />
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+     <path d="M5 12h14M13 6l6 6-6 6" />
+    </symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24">
+     <path d="M4 5h16v11H9l-5 4z" />
+    </symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24">
+     <rect x="4" y="5" width="16" height="15" rx="2.5" /><path d="M4 10h16M9 3v4M15 3v4" />
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+     <path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z" /><path d="M9 12l2 2 4-4" />
+    </symbol>
+    <symbol id="i-plus-c" viewBox="0 0 24 24">
+     <circle cx="12" cy="12" r="9" /><path d="M12 8v8M8 12h8" />
+    </symbol>
+    <symbol id="i-house" viewBox="0 0 24 24">
+     <path d="M3 11l9-7 9 7v9H3z" /><path d="M9 20v-6h6v6" />
+    </symbol>
+    <symbol id="i-car" viewBox="0 0 24 24">
+     <path d="M4 14l2-5h12l2 5v4H4z" /><circle cx="7.5" cy="17.5" r="1.2" /><circle cx="16.5" cy="17.5" r="1.2" />
+    </symbol>
+    <symbol id="i-scissor" viewBox="0 0 24 24">
+     <circle cx="6" cy="7" r="2.6" /><circle cx="6" cy="17" r="2.6" /><path d="M8 8.5L20 18M8 15.5L20 6" />
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24">
+     <path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z" />
+    </symbol>
+    <symbol id="i-syringe" viewBox="0 0 24 24">
+     <path d="M18 2l4 4M15 5l4 4M3 21l3.5-.5L18 8l-3-3L3.5 17.5z" /><path d="M11 9l4 4" />
+    </symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24">
+     <path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" /><path d="M10 20.5a2 2 0 0 0 4 0" />
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+     <path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8-4.3-4.1 5.9-.8z" />
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+     <path d="M4 7h16M4 12h16M4 17h16" />
+    </symbol>
+   </defs>
+  </svg>
+  <!-- nav -->
+  <header class="nav">
+   <div class="wrap nav-in">
+    <a href="#top" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24"><use href="#i-paw" /></svg></span>Paw &amp; Pal</a>
+    <nav class="nav-links">
+     <a href="#buy" data-en="Buy pets">Buy pets</a> <a href="#sellers" data-en="Sellers">Sellers</a> <a href="#shop" data-en="Shop">Shop</a> <a href="#services" data-en="Services">Services</a> <a href="#health" data-en="Health">Health</a>
+    </nav>
+    <div class="nav-right">
+     <div class="lang" role="group" aria-label="Language">
+      <button class="on" data-lang="en">EN</button> <button data-lang="te">తెలుగు</button>
+     </div>
+     <button class="cart-btn" id="cartOpen" aria-label="Open cart"><svg class="i"><use href="#i-cart" /></svg><span class="cart-count" id="cartCount">0</span></button> <button class="menu-btn" aria-label="Menu"><svg class="i"><use href="#i-menu" /></svg></button>
+    </div>
+   </div>
+  </header>
+  <main id="top">
+   <!-- hero -->
+   <section class="hero">
+    <div class="wrap hero-grid">
+     <div>
+      <p class="eyebrow reveal in" data-te="విశాఖపట్నం · ఇప్పుడు డెలివరీ" data-en="Visakhapatnam · Delivering now">Visakhapatnam · Delivering now</p>
+      <h1 id="heroTitle" data-te-html="మీ తదుపరి పెంపుడు జంతువును &lt;em&gt;ఆన్‌లైన్‌లో&lt;/em&gt; కొనండి" data-en-html="Buy your next pet &lt;em&gt;online&lt;/em&gt;, from trusted sellers"><span class="word" style="--i:0">Buy</span> <span class="word" style="--i:1">your</span> <span class="word" style="--i:2">next</span> <span class="word" style="--i:3">pet</span> <span class="word" style="--i:4"><em>online</em>,</span> <span class="word" style="--i:5">from</span> <span class="word" style="--i:6">trusted</span> <span class="word" style="--i:7">sellers</span></h1>
+      <p class="hero-sub" data-te="విశాఖపట్నంలోని ధృవీకరించిన పెట్ షాపులు మరియు పెంపకందారుల నుంచి కుక్కపిల్లలు, పిల్లులు, పక్షులను ఆన్‌లైన్‌లో చూడండి, కొనండి." data-en="Browse puppies, kittens, birds and more from verified pet shops and breeders in Visakhapatnam. Chat with the seller, book a visit, and pay on delivery.">Browse puppies, kittens, birds and more from verified pet shops and breeders in Visakhapatnam. Chat with the seller, book a visit, and pay on delivery.</p>
+      <div class="hero-ctas">
+       <a href="#buy" class="btn btn-coral" data-en="Browse pets">Browse pets <svg class="i"><use href="#i-arrow" /></svg></a> <a href="#sellers" class="btn btn-line" data-en="Find a seller">Find a seller</a>
+      </div>
+      <div class="hero-meta">
+       <div><b>Cash on delivery</b>UPI, cards and COD</div>
+       <div><b>Verified sellers</b>ID and vaccination checked</div>
+       <div><b>Telugu support</b>Chat and WhatsApp</div>
+      </div>
+     </div>
+     <div class="hero-art">
+      <div class="hero-ring"></div>
+      <div class="hero-photo">
+       <img src="https://images.pexels.com/photos/39537892/pexels-photo-39537892.jpeg" alt="A golden retriever smiling outdoors">
+      </div>
+      <div class="float f1">
+       <div class="fi"><svg class="i"><use href="#i-chat" /></svg></div>
+       <div><strong>Seller replied in 10 min</strong><span>Sri Lakshmi Pet House · Labrador puppies</span></div>
+      </div>
+      <div class="float f2">
+       <div class="fi"><svg class="i"><use href="#i-syringe" /></svg></div>
+       <div><strong>Rabies booster in 12 days</strong><span>Book a home vet visit</span></div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section id="buy">
+    <div class="wrap">
+     <div class="sec-head reveal">
+      <div>
+       <p class="eyebrow">Buy a pet online</p>
+       <h2>Browse pets for sale, adoption and mating</h2>
+      </div>
+      <div class="search-row" style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+       <div class="seg" id="segs">
+        <button class="on" data-tab="all">All</button> <button data-tab="sale">For sale</button> <button data-tab="adopt">Adopt</button> <button data-tab="mating">Mating</button>
+       </div>
+       <label class="search">
+        <svg class="i"><use href="#i-search" /></svg>
+        <input id="q" placeholder="Search breed, area or seller" aria-label="Search listings">
+       </label>
+      </div>
+     </div>
+     <div class="chips reveal" id="breeds" style="margin-bottom:28px"></div>
+     <div class="grid4" id="listGrid"></div>
+    </div>
+   </section>
+   <!-- marquee -->
+   <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+     <span>Free delivery over ₹499</span><span>Cash on delivery</span><span>Telugu and English support</span><span>Home vet visits</span><span>Verified breeders</span><span>Free adoption listings</span> <span>Free delivery over ₹499</span><span>Cash on delivery</span><span>Telugu and English support</span><span>Home vet visits</span><span>Verified breeders</span><span>Free adoption listings</span>
+    </div>
+   </div>
+   <!-- sellers -->
+   <section id="sellers" style="padding-top:0">
+    <div class="wrap">
+     <div class="sec-head reveal">
+      <div>
+       <p class="eyebrow">Sellers</p>
+       <h2>Buy from pet shops and breeders you can check</h2>
+      </div>
+      <p>Every seller shows their ID, vaccination records and reviews before you pay.</p>
+     </div>
+     <div class="grid4" id="sellerGrid"></div>
+    </div>
+   </section>
+   <!-- how buying works -->
+   <section id="how" style="padding-top:0">
+    <div class="wrap">
+     <div class="sec-head reveal">
+      <div>
+       <p class="eyebrow">How buying works</p>
+       <h2>From first chat to pet at your door</h2>
+      </div>
+     </div>
+     <div class="grid4 reveal">
+      <div class="card" style="padding:24px;gap:12px">
+       <span style="width:48px;height:48px;border-radius:14px;background:var(--mint);color:var(--forest);display:grid;place-items:center"><svg class="i"><use href="#i-search" /></svg></span>
+       <h3 style="font-size:20px">Find the pet</h3>
+       <p style="color:var(--muted);font-size:15px">Filter by breed, area or seller to see what is available near you.</p>
+      </div>
+      <div class="card" style="padding:24px;gap:12px">
+       <span style="width:48px;height:48px;border-radius:14px;background:var(--mint);color:var(--forest);display:grid;place-items:center"><svg class="i"><use href="#i-shield" /></svg></span>
+       <h3 style="font-size:20px">Check the seller</h3>
+       <p style="color:var(--muted);font-size:15px">ID, vaccination records and reviews are shown before you commit.</p>
+      </div>
+      <div class="card" style="padding:24px;gap:12px">
+       <span style="width:48px;height:48px;border-radius:14px;background:var(--mint);color:var(--forest);display:grid;place-items:center"><svg class="i"><use href="#i-chat" /></svg></span>
+       <h3 style="font-size:20px">Chat or visit</h3>
+       <p style="color:var(--muted);font-size:15px">Message the seller on WhatsApp, or book a visit to meet the pet first.</p>
+      </div>
+      <div class="card" style="padding:24px;gap:12px">
+       <span style="width:48px;height:48px;border-radius:14px;background:var(--mint);color:var(--forest);display:grid;place-items:center"><svg class="i"><use href="#i-car" /></svg></span>
+       <h3 style="font-size:20px">Pay on delivery</h3>
+       <p style="color:var(--muted);font-size:15px">Pay by UPI, card or cash when the pet and papers arrive.</p>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- shop -->
+   <section id="shop">
+    <div class="wrap">
+     <div class="sec-head reveal">
+      <div>
+       <p class="eyebrow">The pet store</p>
+       <h2>Shop essentials for every day</h2>
+      </div>
+      <p>Food, litter and care are the things you buy again and again. Subscribe once and we keep them coming.</p>
+     </div>
+     <div class="shop-tools reveal">
+      <div class="chips" id="chips"></div>
+      <label class="switch"><input type="checkbox" id="subToggle"> <span class="track"></span> <span>Subscribe &amp; save 10%<small>Food and litter, delivered on schedule</small></span></label>
+     </div>
+     <div class="grid4" id="productGrid"></div>
+    </div>
+   </section>
+   <!-- subscription band -->
+   <section style="padding-top:0">
+    <div class="wrap">
+     <div class="band reveal">
+      <div>
+       <p class="eyebrow">Auto-reorder</p>
+       <h2>Never run out of food or litter again</h2>
+       <p>Pick a food or litter once. We deliver it before you run out, and you save 10% on every order.</p>
+       <ul class="steps">
+        <li><span class="ck"><svg class="i"><use href="#i-check" /></svg></span>Change or skip any delivery</li>
+        <li><span class="ck"><svg class="i"><use href="#i-check" /></svg></span>Pay with UPI, card or cash on delivery</li>
+        <li><span class="ck"><svg class="i"><use href="#i-check" /></svg></span>Reminders on WhatsApp before each order</li>
+       </ul>
+      </div>
+      <div class="sched">
+       <h4>Your subscriptions</h4>
+       <div class="row">
+        <div>Chicken &amp; Rice 3kg<br><span>Every 30 days</span></div>
+        <b>₹1,124</b>
+       </div>
+       <div class="row">
+        <div>Clumping litter 5L<br><span>Every 21 days</span></div>
+        <b>₹494</b>
+       </div>
+       <div class="save">
+        <div><small>Saved this year</small><b>₹2,340</b></div>
+        <svg class="i" style="width:40px;height:40px;color:var(--forest)"><use href="#i-heart" /></svg>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- services -->
+   <section id="services" style="padding-top:0">
+    <div class="wrap">
+     <div class="sec-head reveal">
+      <div>
+       <p class="eyebrow">Care services</p>
+       <h2>Vets, groomers and sitters, booked in a minute</h2>
+      </div>
+      <p>Every provider is checked for ID and licence, and rated by owners like you.</p>
+     </div>
+     <div class="grid4" id="svcGrid"></div>
+    </div>
+   </section>
+   <!-- health card -->
+   <section id="health" style="padding-top:0">
+    <div class="wrap health">
+     <div class="reveal">
+      <p class="eyebrow">Pet health card</p>
+      <h2>Every vaccine and vet visit, in one place</h2>
+      <p>Your pet's records stay with their profile. We remind you before a booster is due, so it never slips.</p>
+      <div class="records">
+       <div class="rec">
+        <div class="fi"><svg class="i"><use href="#i-bell" /></svg></div>
+        <div><strong>Reminder set</strong><span>Deworming on Monday, 9:00 am</span></div>
+       </div>
+       <div class="rec">
+        <div class="fi"><svg class="i"><use href="#i-shield" /></svg></div>
+        <div><strong>Vet record uploaded</strong><span>Clinic visit, 14 Mar · Dr. Rao</span></div>
+       </div>
+      </div>
+     </div>
+     <div class="reveal d2">
+      <div class="pet">
+       <div class="pet-photo">
+        <img src="https://images.pexels.com/photos/26965517/pexels-photo-26965517.jpeg" alt="Bruno the golden retriever">
+       </div>
+       <div>
+        <h3>Bruno</h3>
+        <div class="sub">Golden Retriever · 3 years · 28 kg</div>
+        <div class="vac" id="vac">
+         <div class="r"><span>Rabies</span><span class="s s-due">Due in 12 days</span></div>
+         <div class="bar"><i data-w="80"></i></div>
+         <div class="r"><span>DHPP</span><span class="s s-ok">Done 14 Mar</span></div>
+         <div class="bar"><i data-w="100"></i></div>
+        </div>
+       </div>
+      </div>
+      <p style="margin-top:14px;font-size:14px;color:var(--muted)">Vaccination progress for Bruno (sample profile).</p>
+     </div>
+    </div>
+   </section>
+   <!-- lost + community -->
+   <section id="community" style="padding-top:0">
+    <div class="wrap two">
+     <div class="panel lost reveal">
+      <p class="eyebrow">Lost and found</p>
+      <h3>Lost a pet? We alert people nearby, free.</h3>
+      <p>Post in under a minute. Everyone within your area gets a notification with a photo and the last place they were seen.</p>
+      <div class="lost-card">
+       <div class="ph"><img src="https://images.pexels.com/photos/12652942/pexels-photo-12652942.jpeg" alt="White and orange cat"></div>
+       <div>
+        <strong>Milo, orange and white cat</strong> <span>Last seen near Rushikonda Beach Road · 2 hours ago</span><br>
+        <button id="seenBtn">I've seen him</button>
+       </div>
+      </div>
+     </div>
+     <div class="panel comm reveal d2">
+      <div class="comm-photo">
+       <img src="https://images.pexels.com/photos/7788612/pexels-photo-7788612.jpeg" alt="An owner cuddling a Labrador at home">
+      </div>
+      <p class="eyebrow">Community</p>
+      <h3 style="font-size:30px">Ask a vet, or a fellow owner</h3>
+      <div class="q">
+       <div><b>Can my puppy eat curd rice?</b><span>Asked by Lakshmi · Vet answer</span></div>
+       <span class="vet">Vet answered</span>
+      </div>
+      <div class="q">
+       <div><b>Best litter for a sensitive cat?</b><span>Asked by Arjun · 4 owners replied</span></div>
+      </div>
+      <div class="q">
+       <div><b>Pet-friendly cafes in Vizag?</b><span>Asked by Priya · Directory updated</span></div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- membership -->
+   <section style="padding-top:0">
+    <div class="wrap">
+     <div class="member reveal">
+      <div class="l">
+       <p class="eyebrow">Paw &amp; Pal Plus</p>
+       <h2>Free delivery, better prices, and vet help when you need it</h2>
+       <p>One simple membership for owners who buy often. Cancel any time.</p>
+      </div>
+      <div class="r">
+       <div class="perk"><span class="ck"><svg class="i"><use href="#i-check" /></svg></span>Free delivery on every order</div>
+       <div class="perk"><span class="ck"><svg class="i"><use href="#i-check" /></svg></span>Extra 5% off food and grooming</div>
+       <div class="perk"><span class="ck"><svg class="i"><use href="#i-check" /></svg></span>One vet consultation a month</div>
+       <div class="price-line">₹299 <small>per month</small></div>
+       <a href="#" class="btn btn-dark" id="joinBtn" style="justify-content:center">Start membership</a>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main>
+  <footer>
+   <div class="wrap">
+    <div class="f-grid">
+     <div>
+      <a href="#top" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24"><use href="#i-paw" /></svg></span>Paw &amp; Pal</a>
+      <p>A one-stop pet platform for Visakhapatnam and, soon, all of Andhra Pradesh.</p>
+     </div>
+     <div>
+      <h4>Explore</h4>
+      <ul>
+       <li><a href="#shop">Shop</a></li>
+       <li><a href="#buy">Listings</a></li>
+       <li><a href="#services">Services</a></li>
+       <li><a href="#health">Health card</a></li>
+      </ul>
+     </div>
+     <div>
+      <h4>Help</h4>
+      <ul>
+       <li>Track an order</li>
+       <li>Returns</li>
+       <li>Seller rules</li>
+       <li>Contact us</li>
+      </ul>
+     </div>
+     <div>
+      <h4>Get offers on WhatsApp</h4>
+      <form class="news" id="newsForm">
+       <input type="text" placeholder="Phone or email" aria-label="Phone or email" required><button>Join</button>
+      </form>
+     </div>
+    </div>
+    <div class="f-bottom">
+     <span>© Paw &amp; Pal. Sample design for review.</span><span>Pet shops and sellers follow the Pet Shop Rules, 2018.</span>
+    </div>
+   </div>
+  </footer>
+  <!-- cart drawer -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="Cart">
+   <div class="dr-head">
+    <h3>Your cart</h3>
+    <button class="x" id="cartClose" aria-label="Close cart"><svg class="i"><use href="#i-x" /></svg></button>
+   </div>
+   <div class="dr-list" id="cartList"></div>
+   <div class="dr-foot">
+    <div class="tot"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+    <small id="cartNote">Free delivery over ₹499. Pay by UPI, card or cash on delivery.</small>
+    <button class="btn btn-coral btn-block" id="checkout">Checkout</button>
+   </div>
+  </aside>
+  <!-- booking dialog -->
+  <dialog id="bookDlg">
+   <form class="dlg" id="bookForm" method="dialog">
+    <p class="eyebrow" id="bookKicker">Book a service</p>
+    <h3 id="bookTitle">Vet visit</h3>
+    <label>Your name<input required placeholder="e.g. Pawan"></label>
+    <div class="row">
+     <label>Pet's name<input required placeholder="e.g. Bruno"></label> <label>Date<input type="date" required></label>
+    </div>
+    <label>Area in Vizag<select><option>Madhurawada</option><option>MVP Colony</option><option>Gajuwaka</option><option>Rushikonda</option><option>Siripuram</option></select></label>
+    <div class="row" style="margin-top:4px">
+     <button type="button" class="btn btn-line btn-sm" id="bookCancel" style="justify-content:center">Cancel</button> <button class="btn btn-coral btn-sm" style="justify-content:center">Confirm request</button>
+    </div>
+   </form>
+  </dialog>
+  <div class="toast" id="toast">
+   <svg class="i"><use href="#i-check" /></svg>
+   <span id="toastText">Added</span>
+  </div>
+  <script src="js/main.js"></script>
+ </body>
+</html>
