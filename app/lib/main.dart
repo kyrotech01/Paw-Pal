@@ -8,13 +8,14 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'seller_workspace.dart';
 import 'buyer_care.dart';
+import 'design_widgets.dart';
 
-const forest = Color(0xFF0D4A43);
+const forest = Color(0xFF0D4339);
 const leaf = Color(0xFF2F8F74);
-const mint = Color(0xFFD7F1E6);
-const ground = Color(0xFFF4FAF7);
-const coral = Color(0xFFFF6A4D);
-const sun = Color(0xFFFFC53D);
+const mint = Color(0xFFD7F1E5);
+const ground = Color(0xFFF9FAF7);
+const coral = Color(0xFFE96E3F);
+const sun = Color(0xFFFFC83D);
 const line = Color(0xFFD5E5DE);
 const muted = Color(0xFF55706A);
 
@@ -190,16 +191,24 @@ class _PawPalAppState extends State<PawPalApp> {
       ),
       theme: ThemeData(
         useMaterial3: true,
+        fontFamily: 'InstrumentSans',
         scaffoldBackgroundColor: ground,
         colorScheme: ColorScheme.fromSeed(seedColor: forest, primary: forest),
         appBarTheme: const AppBarTheme(
           backgroundColor: ground,
+          titleTextStyle: TextStyle(
+            fontFamily: 'RedHatText',
+            fontSize: 18,
+            fontWeight: FontWeight.w700,
+            color: forest,
+          ),
           surfaceTintColor: Colors.transparent,
           foregroundColor: forest,
           elevation: 0,
           centerTitle: false,
         ),
         navigationBarTheme: NavigationBarThemeData(
+          height: 72,
           backgroundColor: Colors.white,
           indicatorColor: mint,
           labelTextStyle: WidgetStateProperty.all(
@@ -210,7 +219,7 @@ class _PawPalAppState extends State<PawPalApp> {
           color: Colors.white,
           elevation: 0,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(24),
             side: const BorderSide(color: line),
           ),
         ),
@@ -229,158 +238,28 @@ class _StartScreen extends StatefulWidget {
 }
 
 class _StartScreenState extends State<_StartScreen> {
+  bool _showSplash = true;
   late bool _showOnboarding =
       !(widget.preferences.getBool('onboarding_seen') ?? false);
 
   @override
-  Widget build(BuildContext context) => _showOnboarding
-      ? _Onboarding(
-          onComplete: () {
-            widget.preferences.setBool('onboarding_seen', true);
-            setState(() => _showOnboarding = false);
-          },
-        )
-      : const PawPalHome();
-}
-
-class _Onboarding extends StatefulWidget {
-  const _Onboarding({required this.onComplete});
-  final VoidCallback onComplete;
-
-  @override
-  State<_Onboarding> createState() => _OnboardingState();
-}
-
-class _OnboardingState extends State<_Onboarding> {
-  final _pages = PageController();
-  int _page = 0;
-  static const _slides = [
-    (
-      Icons.pets,
-      'Find your companion',
-      'Explore pets for adoption and sale from local sellers.',
-    ),
-    (
-      Icons.shopping_bag_outlined,
-      'Shop for your pets',
-      'Discover food, toys and everyday supplies.',
-    ),
-    (
-      Icons.favorite_outline,
-      'Care for every pet',
-      'Keep health details and find local care services.',
-    ),
-  ];
-
-  @override
-  void dispose() {
-    _pages.dispose();
-    super.dispose();
+  Widget build(BuildContext context) {
+    if (_showSplash) {
+      return PawSplash(
+        returning: !_showOnboarding,
+        onContinue: () => setState(() => _showSplash = false),
+      );
+    }
+    if (_showOnboarding) {
+      return PawOnboarding(
+        onComplete: () {
+          widget.preferences.setBool('onboarding_seen', true);
+          setState(() => _showOnboarding = false);
+        },
+      );
+    }
+    return const PawPalHome();
   }
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    body: SafeArea(
-      child: Column(
-        children: [
-          Align(
-            alignment: Alignment.centerRight,
-            child: TextButton(
-              onPressed: widget.onComplete,
-              child: const Text('Skip'),
-            ),
-          ),
-          Expanded(
-            child: PageView.builder(
-              controller: _pages,
-              itemCount: _slides.length,
-              onPageChanged: (page) => setState(() => _page = page),
-              itemBuilder: (context, index) {
-                final slide = _slides[index];
-                return SingleChildScrollView(
-                  padding: const EdgeInsets.all(28),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Container(
-                        width: 150,
-                        height: 150,
-                        decoration: BoxDecoration(
-                          color: _tint(context),
-                          borderRadius: BorderRadius.circular(44),
-                        ),
-                        child: Icon(slide.$1, size: 76, color: _ink(context)),
-                      ),
-                      const SizedBox(height: 28),
-                      Text(
-                        slide.$2,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 28,
-                          fontWeight: FontWeight.w800,
-                          color: _ink(context),
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        slide.$3,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: _softInk(context),
-                        ),
-                      ),
-                    ],
-                  ),
-                );
-              },
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    for (int i = 0; i < _slides.length; i++)
-                      Container(
-                        margin: const EdgeInsets.symmetric(horizontal: 4),
-                        width: i == _page ? 24 : 8,
-                        height: 8,
-                        decoration: BoxDecoration(
-                          color: i == _page ? forest : line,
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 20),
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton(
-                    onPressed: () {
-                      if (_page == _slides.length - 1) {
-                        widget.onComplete();
-                      } else {
-                        _pages.nextPage(
-                          duration: const Duration(milliseconds: 250),
-                          curve: Curves.easeOut,
-                        );
-                      }
-                    },
-                    child: Text(
-                      _page == _slides.length - 1 ? 'Get started' : 'Next',
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    ),
-  );
 }
 
 class PetListing {
@@ -425,6 +304,7 @@ class Product {
     this.color,
     this.icon, {
     this.subscribable = false,
+    this.image = '',
   });
 
   final String name;
@@ -433,6 +313,7 @@ class Product {
   final Color color;
   final IconData icon;
   final bool subscribable;
+  final String image;
 }
 
 const petListings = [
@@ -603,6 +484,7 @@ class PawPalHome extends StatefulWidget {
 class _PawPalHomeState extends State<PawPalHome> {
   bool _showAuth = true;
   bool _registerMode = false;
+  bool _showPassword = false;
   String _authRole = 'User';
   int _tab = 0;
   bool _showCare = false;
@@ -613,9 +495,10 @@ class _PawPalHomeState extends State<PawPalHome> {
   String _species = 'All';
   String _productCategory = 'All';
   String _search = '';
-  String? _signedInAs;
+  String? _displayName;
   String? _signedInRole;
   String? _homeCity;
+  String? _homePhone;
   final _authNameController = TextEditingController();
   final _authEmailController = TextEditingController();
   final _authPasswordController = TextEditingController();
@@ -630,6 +513,7 @@ class _PawPalHomeState extends State<PawPalHome> {
   Map<String, String> _sellerIds = {};
   final Map<int, int> _cart = {};
   final Set<String> _favorites = {};
+  final Set<String> _favoriteBusy = {};
   final _appLinks = AppLinks();
   StreamSubscription<Uri>? _linkSubscription;
   Uri? _lastLink;
@@ -661,6 +545,86 @@ class _PawPalHomeState extends State<PawPalHome> {
     _showAccount = true;
     _showCare = false;
   });
+
+  Future<bool> _requireLogin() async {
+    if (_db.auth.currentUser != null) return true;
+    final signIn = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: const Text('Sign in to continue'),
+        content: const Text(
+          'Use your Paw & Pal account to save and contact sellers.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialog, true),
+            child: const Text('Sign in'),
+          ),
+        ],
+      ),
+    );
+    if (signIn == true && mounted) {
+      Navigator.of(
+        context,
+        rootNavigator: true,
+      ).popUntil((route) => route.isFirst);
+      _openLogin();
+    }
+    return false;
+  }
+
+  Future<void> _loadFavorites() async {
+    final id = _db.auth.currentUser?.id;
+    if (id == null) return;
+    try {
+      final rows = await _db
+          .from('favorites')
+          .select('listing_id')
+          .eq('user_id', id);
+      if (mounted && _db.auth.currentUser?.id == id) {
+        setState(() {
+          _favorites
+            ..clear()
+            ..addAll(rows.map((row) => row['listing_id'] as String));
+        });
+      }
+    } catch (_) {
+      if (mounted) _message('Could not load saved pets.');
+    }
+  }
+
+  Future<void> _toggleFavorite(PetListing pet) async {
+    final id = pet.id;
+    if (id == null || !await _requireLogin() || !mounted) return;
+    final user = _db.auth.currentUser;
+    if (user == null || !_favoriteBusy.add(id)) return;
+    final saved = _favorites.contains(id);
+    try {
+      if (saved) {
+        await _db
+            .from('favorites')
+            .delete()
+            .eq('user_id', user.id)
+            .eq('listing_id', id);
+      } else {
+        await _db.from('favorites').insert({
+          'user_id': user.id,
+          'listing_id': id,
+        });
+      }
+      if (mounted) {
+        setState(() => saved ? _favorites.remove(id) : _favorites.add(id));
+      }
+    } catch (_) {
+      if (mounted) _message('Could not update saved pets. Please try again.');
+    } finally {
+      _favoriteBusy.remove(id);
+    }
+  }
 
   @override
   void initState() {
@@ -844,7 +808,8 @@ class _PawPalHomeState extends State<PawPalHome> {
     }
   }
 
-  Future<void> _startChat(PetListing pet) async {
+  Future<void> _startChat(PetListing pet, {bool fromSheet = true}) async {
+    if (!await _requireLogin()) return;
     if (pet.id == null) return;
     try {
       final id = await _db.rpc(
@@ -852,7 +817,7 @@ class _PawPalHomeState extends State<PawPalHome> {
         params: {'p_listing': pet.id},
       );
       if (!mounted) return;
-      Navigator.of(context).pop();
+      if (fromSheet) Navigator.of(context).pop();
       await Navigator.of(context).push(
         MaterialPageRoute<void>(
           builder: (_) => ConversationPage(client: _db, id: id as String),
@@ -864,6 +829,7 @@ class _PawPalHomeState extends State<PawPalHome> {
   }
 
   Future<void> _requestListing(PetListing pet) async {
+    if (!await _requireLogin()) return;
     final user = _db.auth.currentUser;
     if (pet.id == null || user == null) return;
     try {
@@ -968,7 +934,7 @@ class _PawPalHomeState extends State<PawPalHome> {
             .limit(100),
         _db
             .from('products')
-            .select('name,price,product_categories(name)')
+            .select('name,price,image_urls,product_categories(name)')
             .eq('is_active', true)
             .limit(100),
         _db
@@ -988,6 +954,9 @@ class _PawPalHomeState extends State<PawPalHome> {
           price,
           leaf,
           Icons.shopping_bag_outlined,
+          image: (row['image_urls'] as List? ?? []).whereType<String>().isEmpty
+              ? ''
+              : (row['image_urls'] as List).whereType<String>().first,
         );
       }).toList();
       final sellers = results[2]
@@ -1027,10 +996,14 @@ class _PawPalHomeState extends State<PawPalHome> {
     try {
       final row = await _db
           .from('profiles')
-          .select('city')
+          .select('city,phone')
           .eq('id', user.id)
           .maybeSingle();
-      if (mounted) setState(() => _homeCity = row?['city'] as String?);
+      if (mounted)
+        setState(() {
+          _homeCity = row?['city'] as String?;
+          _homePhone = row?['phone'] as String?;
+        });
     } catch (_) {}
   }
 
@@ -1087,17 +1060,14 @@ class _PawPalHomeState extends State<PawPalHome> {
     }
     if (!mounted) return;
     setState(() {
-      _signedInAs =
-          seller?['business_name'] as String? ??
-          profile['full_name'] as String? ??
-          user.email ??
-          'Account';
+      _displayName = profile['full_name'] as String?;
       _signedInRole = role;
       _showAuth = false;
       _showAccount = false;
       _tab = 0;
     });
     _authPasswordController.clear();
+    unawaited(_loadFavorites());
     _loadCatalog();
   }
 
@@ -1138,7 +1108,9 @@ class _PawPalHomeState extends State<PawPalHome> {
       } else {
         await _db.auth.signInWithPassword(email: email, password: password);
       }
-      await _finishSession(requestedRole: _authRole);
+      await _finishSession(
+        requestedRole: registering && _authRole == 'Seller' ? 'Seller' : null,
+      );
     } on AuthException catch (e) {
       if (mounted) _message(e.message);
     } catch (_) {
@@ -1153,11 +1125,14 @@ class _PawPalHomeState extends State<PawPalHome> {
       await _db.auth.signOut();
       if (!mounted) return;
       setState(() {
-        _signedInAs = null;
+        _displayName = null;
+        _homeCity = null;
+        _homePhone = null;
         _signedInRole = null;
         _showAuth = true;
         _showAccount = false;
         _registerMode = false;
+        _authRole = 'User';
         _cart.clear();
         _favorites.clear();
       });
@@ -1173,9 +1148,24 @@ class _PawPalHomeState extends State<PawPalHome> {
         body: SafeArea(
           child: Column(
             children: [
-              const Align(
-                alignment: Alignment.centerRight,
-                child: _LanguageSwitch(),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 8,
+                ),
+                child: Row(
+                  children: [
+                    IconButton.filledTonal(
+                      onPressed: () => setState(() {
+                        _showAuth = false;
+                        _tab = 0;
+                      }),
+                      icon: const Icon(Icons.arrow_back),
+                    ),
+                    const Spacer(),
+                    const _LanguageSwitch(),
+                  ],
+                ),
               ),
               Expanded(child: _authPage()),
             ],
@@ -1210,7 +1200,11 @@ class _PawPalHomeState extends State<PawPalHome> {
         : switch (_tab) {
             0 => _homePage(),
             1 => _petsPage(),
-            2 => ConversationList(client: _db, seller: false),
+            2 => ConversationList(
+              client: _db,
+              seller: false,
+              onBrowse: () => _go(1),
+            ),
             3 => _cartPage(),
             4 => _accountPage(),
             5 => _sellersPage(),
@@ -1220,10 +1214,17 @@ class _PawPalHomeState extends State<PawPalHome> {
 
     return Scaffold(
       appBar: AppBar(
-        titleSpacing: 20,
+        titleSpacing: 24,
         title: Row(
           children: [
-            Icon(Icons.pets, color: _ink(context)),
+            ClipOval(
+              child: Image.asset(
+                'assets/branding/paw_pal_mark.png',
+                width: 32,
+                height: 32,
+                fit: BoxFit.cover,
+              ),
+            ),
             const SizedBox(width: 8),
             Text(
               _showAccount
@@ -1326,199 +1327,274 @@ class _PawPalHomeState extends State<PawPalHome> {
     );
   }
 
-  Widget _homePage() => ListView(
-    padding: const EdgeInsets.fromLTRB(20, 10, 20, 30),
-    children: [
-      _catalogNotice(),
-      Text(
-        'Good morning',
-        style: TextStyle(color: _softInk(context), fontSize: 14),
-      ),
-      Text(
-        _signedInAs ?? 'Paw & Pal',
-        style: TextStyle(
-          fontSize: 30,
-          fontWeight: FontWeight.w800,
-          color: _ink(context),
-        ),
-      ),
-      const SizedBox(height: 16),
-      _searchField('Search breed, city or pet type'),
-      const SizedBox(height: 16),
-      Container(
-        padding: const EdgeInsets.all(22),
-        decoration: BoxDecoration(
-          color: const Color(0xFF0D4A43),
-          borderRadius: BorderRadius.circular(26),
-        ),
+  Future<void> _openSellerEntry() async {
+    if (_signedInRole == 'seller') {
+      setState(() {
+        _buyingMode = false;
+        _showAccount = false;
+      });
+      return;
+    }
+    if (_db.auth.currentUser == null) {
+      setState(() {
+        _authRole = 'Seller';
+        _registerMode = true;
+        _showAuth = true;
+        _showAccount = false;
+      });
+      return;
+    }
+    _message('Seller applications can be started from seller registration.');
+  }
+
+  Widget _compactPetCard(PetListing pet, double width) => SizedBox(
+    width: width,
+    child: Card(
+      clipBehavior: Clip.antiAlias,
+      margin: EdgeInsets.zero,
+      child: InkWell(
+        onTap: () => _showPet(pet),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'FIND YOUR NEXT COMPANION',
-              style: TextStyle(
-                color: sun,
-                letterSpacing: 1.1,
-                fontWeight: FontWeight.w700,
-                fontSize: 12,
-              ),
+            _PetAvatar(
+              url: pet.photo,
+              size: 108,
+              radius: 0,
+              width: double.infinity,
             ),
-            const SizedBox(height: 8),
-            const Text(
-              'Buy, adopt or meet a breeder near you',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 25,
-                height: 1.1,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-            const SizedBox(height: 8),
-            const Text(
-              'Verified sellers across Visakhapatnam, with photos and vaccination details.',
-              style: TextStyle(color: Color(0xFFC9E4DC)),
-            ),
-            const SizedBox(height: 16),
-            Wrap(
-              spacing: 10,
-              runSpacing: 8,
-              children: [
-                FilledButton.icon(
-                  onPressed: () => _go(1),
-                  icon: const Icon(Icons.arrow_forward),
-                  label: const Text('Browse pets'),
-                  style: FilledButton.styleFrom(
-                    backgroundColor: sun,
-                    foregroundColor: forest,
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    pet.name,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 15,
+                    ),
                   ),
-                ),
-                OutlinedButton(
-                  onPressed: () => _message('Seller listing setup is a demo'),
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: Colors.white,
-                    side: const BorderSide(color: Colors.white54),
+                  const SizedBox(height: 4),
+                  Text(
+                    [pet.area, pet.age].where((v) => v.isNotEmpty).join(' · '),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(color: _softInk(context), fontSize: 12),
                   ),
-                  child: const Text('List a pet'),
-                ),
-              ],
+                  const SizedBox(height: 6),
+                  Text(
+                    pet.price,
+                    style: TextStyle(
+                      color: _ink(context),
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ],
         ),
       ),
-      const SizedBox(height: 18),
-      Row(
-        children: [
-          _quickAction(Icons.pets, 'Buy', () {
-            _go(1);
-            _listingType = 'For sale';
-          }),
-          _quickAction(Icons.favorite, 'Adopt', () {
-            _go(1);
-            _listingType = 'Adopt';
-          }),
-          _quickAction(Icons.storefront, 'Sellers', () => _go(5)),
-          _quickAction(Icons.shopping_bag, 'Shop', () => _go(6)),
-        ],
-      ),
-      const SizedBox(height: 26),
-      _sectionTitle('Browse categories'),
-      const SizedBox(height: 10),
-      Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: [
-          for (final category in ['Dog', 'Cat', 'Bird', 'Fish'])
+    ),
+  );
+
+  Widget _homePage() {
+    final hour = DateTime.now().hour;
+    final greeting = hour < 12
+        ? 'Good morning'
+        : hour < 17
+        ? 'Good afternoon'
+        : 'Good evening';
+    final city = _homeCity?.trim() ?? '';
+    final nearby = city.isEmpty
+        ? _listings
+        : _listings
+              .where((p) => p.area.toLowerCase() == city.toLowerCase())
+              .toList();
+    final name = _displayName?.trim().split(RegExp(r'\s+')).first ?? '';
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(24, 16, 24, 28),
+      children: [
+        _catalogNotice(),
+        Text(
+          name.isEmpty ? greeting : '$greeting, $name',
+          style: TextStyle(color: _softInk(context), fontSize: 15),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          'Paw & Pal',
+          style: TextStyle(
+            fontFamily: 'RedHatText',
+            fontSize: 28,
+            fontWeight: FontWeight.w800,
+            letterSpacing: -.8,
+            color: _ink(context),
+          ),
+        ),
+        const SizedBox(height: 16),
+        _searchField('Search breed, city or pet type'),
+        const SizedBox(height: 20),
+        Container(
+          clipBehavior: Clip.antiAlias,
+          decoration: BoxDecoration(
+            color: forest,
+            borderRadius: BorderRadius.circular(24),
+          ),
+          child: Stack(
+            children: [
+              Positioned(
+                right: -38,
+                top: -48,
+                child: Container(
+                  width: 150,
+                  height: 150,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: mint.withValues(alpha: .10),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'FIND YOUR NEXT COMPANION',
+                      style: TextStyle(
+                        color: sun,
+                        fontSize: 11,
+                        letterSpacing: 1.2,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    const Text(
+                      'Buy, adopt or meet a breeder near you',
+                      style: TextStyle(
+                        fontFamily: 'RedHatText',
+                        color: Colors.white,
+                        fontSize: 25,
+                        height: 1.15,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      city.isEmpty
+                          ? 'Explore local sellers, photos and vaccination details.'
+                          : 'Explore verified sellers around $city, with photos and vaccination details.',
+                      style: const TextStyle(
+                        color: Color(0xFFD7F1E5),
+                        height: 1.4,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        FilledButton.icon(
+                          onPressed: () => _go(1),
+                          icon: const Icon(Icons.arrow_forward),
+                          style: FilledButton.styleFrom(
+                            backgroundColor: sun,
+                            foregroundColor: forest,
+                          ),
+                          label: const Text('Browse pets'),
+                        ),
+                        OutlinedButton(
+                          onPressed: _openSellerEntry,
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: Colors.white,
+                            side: const BorderSide(color: Color(0xFF8CB5A9)),
+                          ),
+                          child: const Text('List a pet'),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 20),
+        Row(
+          children: [
+            _quickAction(Icons.pets, 'Buy', () {
+              _go(1);
+              setState(() => _listingType = 'For sale');
+            }),
+            _quickAction(Icons.favorite, 'Adopt', () {
+              _go(1);
+              setState(() => _listingType = 'Adopt');
+            }),
+            _quickAction(Icons.storefront, 'Sellers', () => _go(5)),
+            _quickAction(Icons.shopping_bag, 'Shop', () => _go(6)),
+          ],
+        ),
+        const SizedBox(height: 22),
+        _sectionTitle('Browse categories'),
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final category in ['Dog', 'Cat', 'Bird', 'Fish'])
+              ActionChip(
+                label: Text(category == 'Fish' ? 'Fish' : '${category}s'),
+                onPressed: () {
+                  _go(1);
+                  setState(() {
+                    _species = category;
+                    _listingType = 'All';
+                  });
+                },
+              ),
             ActionChip(
-              label: Text('${category}s'),
+              label: const Text('Food'),
               onPressed: () {
-                _go(1);
-                setState(() => _species = category);
+                _go(6);
+                setState(() => _productCategory = 'Food');
               },
             ),
-          ActionChip(
-            label: const Text('Food'),
-            onPressed: () {
-              _go(6);
-              setState(() => _productCategory = 'Food');
-            },
-          ),
-          ActionChip(
-            label: const Text('Vet'),
-            onPressed: () => setState(() => _showCare = true),
-          ),
-        ],
-      ),
-      const SizedBox(height: 22),
-      _sectionTitle('Near you', onTap: () => _go(1)),
-      if (_homeCity == null || _homeCity!.isEmpty)
-        TextButton(
-          onPressed: _openAccount,
-          child: const Text('Add your city to see nearby pets'),
-        )
-      else
-        SizedBox(
-          height: 212,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            children: [
-              for (final listing
-                  in _listings
-                      .where(
-                        (p) => p.area.toLowerCase() == _homeCity!.toLowerCase(),
-                      )
-                      .take(5))
-                _featuredPet(listing),
-            ],
-          ),
+            ActionChip(
+              label: const Text('Vet'),
+              onPressed: () => setState(() => _showCare = true),
+            ),
+          ],
         ),
-      const SizedBox(height: 22),
-      _sectionTitle('Featured', onTap: () => _go(1)),
-      const SizedBox(height: 10),
-      if (!_listings.any((p) => p.featured) && !_catalogLoading)
-        const Text('Featured pets will appear here.')
-      else
-        SizedBox(
-          height: 212,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            children: [
-              for (final listing in _listings.where((p) => p.featured).take(5))
-                _featuredPet(listing),
-            ],
-          ),
+        const SizedBox(height: 22),
+        _sectionTitle(
+          city.isEmpty ? 'Near you' : 'Near you in $city',
+          onTap: () => _go(1),
         ),
-      const SizedBox(height: 22),
-      _sectionTitle('Verified sellers', onTap: () => _go(5)),
-      const SizedBox(height: 8),
-      for (final seller in _sellers.take(2)) _sellerTile(seller),
-      const SizedBox(height: 22),
-      _sectionTitle('Your pets'),
-      const SizedBox(height: 10),
-      BuyerCareSummary(client: _db, onOpen: () => _go(7)),
-      const SizedBox(height: 24),
-      _sectionTitle('Pet care'),
-      const SizedBox(height: 10),
-      Row(
-        children: [
-          Expanded(
-            child: _careShortcut(
-              Icons.medical_services_outlined,
-              'Vet and grooming',
-              () => setState(() => _showCare = true),
+        const SizedBox(height: 10),
+        if (nearby.isEmpty && !_catalogLoading)
+          Text(
+            city.isEmpty
+                ? 'New listings will appear here.'
+                : 'No listings nearby yet. Browse all pets.',
+            style: TextStyle(color: _softInk(context)),
+          )
+        else
+          LayoutBuilder(
+            builder: (context, box) => Wrap(
+              spacing: 12,
+              runSpacing: 12,
+              children: [
+                for (final pet in nearby.take(4))
+                  _compactPetCard(pet, (box.maxWidth - 12) / 2),
+              ],
             ),
           ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: _careShortcut(
-              Icons.health_and_safety_outlined,
-              'Health card',
-              () => _go(7),
-            ),
-          ),
-        ],
-      ),
-    ],
-  );
+      ],
+    );
+  }
 
   Widget _petsPage() {
     final found = _listings.where((pet) {
@@ -1531,14 +1607,15 @@ class _PawPalHomeState extends State<PawPalHome> {
           text.contains(_search.toLowerCase());
     }).toList();
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 30),
+      padding: const EdgeInsets.fromLTRB(24, 16, 24, 30),
       children: [
         _catalogNotice(),
         Text('Buy, adopt or mate', style: TextStyle(color: _softInk(context))),
         Text(
           'Pets',
           style: TextStyle(
-            fontSize: 30,
+            fontFamily: 'RedHatText',
+            fontSize: 28,
             fontWeight: FontWeight.w800,
             color: _ink(context),
           ),
@@ -1576,7 +1653,7 @@ class _PawPalHomeState extends State<PawPalHome> {
   }
 
   Widget _sellersPage() => ListView(
-    padding: const EdgeInsets.fromLTRB(20, 8, 20, 30),
+    padding: const EdgeInsets.fromLTRB(24, 16, 24, 30),
     children: [
       _catalogNotice(),
       Text(
@@ -1658,241 +1735,674 @@ class _PawPalHomeState extends State<PawPalHome> {
     ],
   );
 
-  Widget _authPage() => Center(
-    child: SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 440),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Image.asset(
-              'assets/branding/paw_pal_logo.png',
-              height: 112,
-              fit: BoxFit.contain,
-            ),
-            const SizedBox(height: 14),
-            Text(
-              _tr(context, 'Welcome to Paw & Pal'),
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 26,
-                fontWeight: FontWeight.w800,
-                color: _ink(context),
+  Future<void> _forgotPassword() async {
+    final email = TextEditingController(text: _authEmailController.text.trim());
+    final address = await showDialog<String>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: const Text('Reset password'),
+        content: TextField(
+          controller: email,
+          keyboardType: TextInputType.emailAddress,
+          decoration: const InputDecoration(labelText: 'Email'),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialog, email.text.trim()),
+            child: const Text('Send email'),
+          ),
+        ],
+      ),
+    );
+    email.dispose();
+    if (address == null || !address.contains('@')) return;
+    try {
+      await _db.auth.resetPasswordForEmail(address);
+      if (mounted) {
+        _message('If this email has an account, a reset link has been sent.');
+      }
+    } catch (_) {
+      if (mounted) {
+        _message('Could not send the reset email. Please try again.');
+      }
+    }
+  }
+
+  void _openLogin() => setState(() {
+    _showAuth = true;
+    _showAccount = false;
+    _registerMode = false;
+    _authRole = 'User';
+  });
+
+  Widget _authPage() {
+    final seller = _authRole == 'Seller';
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(24, 16, 24, 28),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 440),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(
+                child: ClipOval(
+                  child: Image.asset(
+                    'assets/branding/paw_pal_mark.png',
+                    width: 100,
+                    height: 100,
+                    fit: BoxFit.cover,
+                  ),
+                ),
               ),
-            ),
-            const SizedBox(height: 5),
-            Text(
-              'Buy · Adopt · Care',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: _softInk(context), letterSpacing: 1),
-            ),
-            const SizedBox(height: 22),
-            SegmentedButton<String>(
-              segments: const [
-                ButtonSegment(
-                  value: 'User',
-                  label: Text('User'),
-                  icon: Icon(Icons.person_outline),
+              const SizedBox(height: 16),
+              Text(
+                _registerMode ? 'Create your account' : 'Welcome to Paw & Pal',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: _ink(context),
+                  fontSize: 28,
+                  fontWeight: FontWeight.w800,
                 ),
-                ButtonSegment(
-                  value: 'Seller',
-                  label: Text('Seller'),
-                  icon: Icon(Icons.storefront_outlined),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                'Buy · Adopt · Care',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: _softInk(context), fontSize: 14),
+              ),
+              const SizedBox(height: 18),
+              Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(28),
+                  border: Border.all(color: line),
                 ),
-                ButtonSegment(
-                  value: 'Admin',
-                  label: Text('Admin'),
-                  icon: Icon(Icons.admin_panel_settings_outlined),
-                ),
-              ],
-              selected: {_authRole},
-              onSelectionChanged: (value) =>
-                  setState(() => _authRole = value.first),
-            ),
-            const SizedBox(height: 16),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(18),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                child: Row(
                   children: [
-                    Text(
-                      _authRole == 'Admin'
-                          ? 'Admin sign in'
-                          : (_registerMode
-                                ? 'Create your ${_authRole.toLowerCase()} account'
-                                : '$_authRole sign in'),
-                      style: const TextStyle(
-                        fontSize: 21,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    const SizedBox(height: 14),
-                    if (_registerMode && _authRole != 'Admin') ...[
-                      TextField(
-                        controller: _authNameController,
-                        textCapitalization: TextCapitalization.words,
-                        decoration: const InputDecoration(
-                          labelText: 'Your name',
-                          border: OutlineInputBorder(),
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      if (_authRole == 'Seller') ...[
-                        TextField(
-                          controller: _authShopController,
-                          decoration: const InputDecoration(
-                            labelText: 'Shop or shelter name',
-                            border: OutlineInputBorder(),
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                      ],
-                    ],
-                    TextField(
-                      controller: _authEmailController,
-                      keyboardType: TextInputType.emailAddress,
-                      decoration: InputDecoration(
-                        labelText: _tr(context, 'Email'),
-                        border: const OutlineInputBorder(),
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    TextField(
-                      controller: _authPasswordController,
-                      obscureText: true,
-                      decoration: InputDecoration(
-                        labelText: _tr(context, 'Password (6+ characters)'),
-                        border: const OutlineInputBorder(),
-                      ),
-                    ),
-                    const SizedBox(height: 14),
-                    FilledButton(
-                      onPressed: _busy ? null : _submitAuth,
-                      child: Text(
-                        _tr(
-                          context,
-                          _registerMode && _authRole != 'Admin'
-                              ? 'Create account'
-                              : 'Sign in',
-                        ),
-                      ),
-                    ),
-                    if (_authRole != 'Admin')
-                      TextButton(
-                        onPressed: () =>
-                            setState(() => _registerMode = !_registerMode),
-                        child: Text(
-                          _tr(
-                            context,
-                            _registerMode
-                                ? 'Already registered? Sign in'
-                                : 'New here? Create an account',
+                    for (final role in ['User', 'Seller'])
+                      Expanded(
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(24),
+                          onTap: () => setState(() {
+                            _authRole = role;
+                            _registerMode = false;
+                          }),
+                          child: Container(
+                            height: 38,
+                            decoration: BoxDecoration(
+                              color: role == _authRole
+                                  ? mint
+                                  : Colors.transparent,
+                              borderRadius: BorderRadius.circular(24),
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(
+                                  role == 'User'
+                                      ? Icons.person_outline
+                                      : Icons.storefront_outlined,
+                                  size: 18,
+                                  color: forest,
+                                ),
+                                const SizedBox(width: 6),
+                                Text(
+                                  role,
+                                  style: const TextStyle(
+                                    color: forest,
+                                    fontSize: 14,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
                   ],
                 ),
               ),
-            ),
-            const SizedBox(height: 10),
-            Text(
-              'Sign in with your Paw & Pal account.',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: _softInk(context), fontSize: 12),
-            ),
-          ],
-        ),
-      ),
-    ),
-  );
-
-  Widget _accountPage() => ListView(
-    padding: const EdgeInsets.all(20),
-    children: [
-      Text(
-        'Account',
-        style: TextStyle(
-          fontSize: 30,
-          fontWeight: FontWeight.w800,
-          color: _ink(context),
-        ),
-      ),
-      const SizedBox(height: 16),
-      if (_signedInRole == 'seller') ...[
-        Card(
-          child: ListTile(
-            title: const Text('Account mode'),
-            subtitle: Text(_buyingMode ? 'Buying' : 'Selling'),
-            trailing: TextButton(
-              onPressed: () => setState(() {
-                _buyingMode = !_buyingMode;
-                _showAccount = false;
-                _tab = 0;
-              }),
-              child: Text(
-                _buyingMode ? 'Switch to selling' : 'Switch to buying',
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(height: 12),
-      ],
-      Card(
-        child: SwitchListTile(
-          title: const Text('Larger text'),
-          subtitle: const Text('Increase text size throughout the app'),
-          value: PawPalApp._of(context)._largeText,
-          onChanged: (value) => PawPalApp._of(context).setLargeText(value),
-        ),
-      ),
-      Card(
-        child: SwitchListTile(
-          title: const Text('Dark mode'),
-          value: PawPalApp._of(context)._darkMode,
-          onChanged: (value) => PawPalApp._of(context).setDarkMode(value),
-        ),
-      ),
-      const SizedBox(height: 12),
-      Card(
-        child: Padding(
-          padding: const EdgeInsets.all(18),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                '${_signedInRole ?? 'user'} account',
-                style: TextStyle(
-                  color: _accent(context),
-                  fontWeight: FontWeight.w700,
+              const SizedBox(height: 24),
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              _registerMode
+                                  ? 'Your details'
+                                  : seller
+                                  ? 'Seller sign in'
+                                  : 'User sign in',
+                              style: const TextStyle(
+                                fontSize: 21,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ),
+                          if (!_registerMode)
+                            _tag(seller ? 'Seller' : 'Pet Parent', mint),
+                        ],
+                      ),
+                      const SizedBox(height: 18),
+                      if (_registerMode) ...[
+                        const Text('Full name'),
+                        const SizedBox(height: 6),
+                        TextField(
+                          controller: _authNameController,
+                          decoration: _authDecoration(
+                            'Full name',
+                            Icons.person_outline,
+                          ),
+                        ),
+                        if (seller) ...[
+                          const SizedBox(height: 12),
+                          const Text('Shop or shelter name'),
+                          const SizedBox(height: 6),
+                          TextField(
+                            controller: _authShopController,
+                            decoration: _authDecoration(
+                              'Shop or shelter name',
+                              Icons.storefront_outlined,
+                            ),
+                          ),
+                        ],
+                        const SizedBox(height: 12),
+                      ],
+                      const Text('Email'),
+                      const SizedBox(height: 6),
+                      TextField(
+                        controller: _authEmailController,
+                        keyboardType: TextInputType.emailAddress,
+                        decoration: _authDecoration(
+                          'you@pawandpal.in',
+                          Icons.mail_outline,
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                      Row(
+                        children: [
+                          const Expanded(child: Text('Password')),
+                          if (!_registerMode)
+                            TextButton(
+                              onPressed: _forgotPassword,
+                              child: const Text('Forgot password?'),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 4),
+                      TextField(
+                        controller: _authPasswordController,
+                        obscureText: !_showPassword,
+                        decoration:
+                            _authDecoration(
+                              '6+ characters',
+                              Icons.lock_outline,
+                            ).copyWith(
+                              suffixIcon: IconButton(
+                                onPressed: () => setState(
+                                  () => _showPassword = !_showPassword,
+                                ),
+                                icon: Icon(
+                                  _showPassword
+                                      ? Icons.visibility_off_outlined
+                                      : Icons.visibility_outlined,
+                                ),
+                              ),
+                            ),
+                      ),
+                      const SizedBox(height: 16),
+                      SizedBox(
+                        height: 48,
+                        child: FilledButton(
+                          onPressed: _busy ? null : _submitAuth,
+                          child: Text(
+                            _registerMode ? 'Create account' : 'Sign in',
+                          ),
+                        ),
+                      ),
+                      const Divider(height: 28),
+                      Text(
+                        _registerMode
+                            ? 'Already registered?'
+                            : 'New to Paw & Pal?',
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 8),
+                      SizedBox(
+                        height: 48,
+                        child: FilledButton(
+                          onPressed: () =>
+                              setState(() => _registerMode = !_registerMode),
+                          style: FilledButton.styleFrom(
+                            backgroundColor: mint,
+                            foregroundColor: forest,
+                          ),
+                          child: Text(
+                            _registerMode ? 'Sign in' : 'Create an account',
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                _signedInAs ?? '',
-                style: const TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              Text(
-                _db.auth.currentUser?.email ?? '',
-                style: TextStyle(color: _softInk(context)),
               ),
               const SizedBox(height: 16),
-              OutlinedButton(
-                onPressed: _signOut,
-                child: const Text('Sign out'),
+              const Text(
+                'Sign in with your Paw & Pal account.',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 12),
+              ),
+              TextButton(
+                onPressed: () => setState(() {
+                  _showAuth = false;
+                  _tab = 0;
+                }),
+                child: const Text('Continue as guest'),
               ),
             ],
           ),
         ),
       ),
-      const SizedBox(height: 12),
-      ProfileDetails(client: _db, onSaved: _loadHomeCity),
+    );
+  }
+
+  InputDecoration _authDecoration(String hint, IconData icon) =>
+      InputDecoration(
+        hintText: hint,
+        prefixIcon: Icon(icon),
+        filled: true,
+        fillColor: const Color(0xFFF0F1EF),
+        contentPadding: const EdgeInsets.symmetric(
+          vertical: 12,
+          horizontal: 14,
+        ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: const BorderSide(color: line),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: const BorderSide(color: line),
+        ),
+      );
+
+  void _openSavedPets() {
+    if (_db.auth.currentUser == null) {
+      _openLogin();
+      return;
+    }
+    final saved = _listings
+        .where((pet) => _favorites.contains(pet.id))
+        .toList();
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => Scaffold(
+          appBar: AppBar(title: const Text('Saved pets')),
+          body: saved.isEmpty
+              ? const _EmptyState(text: 'No saved pets yet.')
+              : ListView(
+                  padding: const EdgeInsets.all(16),
+                  children: [for (final pet in saved) _petListingCard(pet)],
+                ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openOrders() async {
+    final user = _db.auth.currentUser;
+    if (user == null) {
+      _openLogin();
+      return;
+    }
+    final orders = _db
+        .from('orders')
+        .select('order_no,status,total,created_at')
+        .eq('buyer_id', user.id)
+        .order('created_at', ascending: false);
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => Scaffold(
+          appBar: AppBar(title: const Text('Orders & supplies')),
+          body: FutureBuilder<List<Map<String, dynamic>>>(
+            future: orders,
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return const LinearProgressIndicator();
+              }
+              if (snapshot.hasError) {
+                return const _EmptyState(text: 'Could not load your orders.');
+              }
+              final rows = snapshot.data ?? [];
+              if (rows.isEmpty) {
+                return const _EmptyState(text: 'Your orders will appear here.');
+              }
+              return ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  for (final row in rows)
+                    Card(
+                      child: ListTile(
+                        leading: const CircleAvatar(
+                          child: Icon(Icons.receipt_long_outlined),
+                        ),
+                        title: Text(row['order_no'] as String? ?? 'Order'),
+                        subtitle: Text(row['status'] as String? ?? ''),
+                        trailing: Text('₹${row['total'] ?? ''}'),
+                      ),
+                    ),
+                ],
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _profileLink(IconData icon, String title, VoidCallback onTap) =>
+      ListTile(
+        leading: Icon(icon, color: _ink(context)),
+        title: Text(title),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: onTap,
+      );
+
+  Widget _accountRow(String label, String value, {bool last = false}) => Column(
+    children: [
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                label,
+                style: TextStyle(color: _softInk(context), fontSize: 14),
+              ),
+            ),
+            Flexible(
+              child: Text(
+                value,
+                textAlign: TextAlign.end,
+                style: const TextStyle(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 14,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+      if (!last) const Divider(height: 1),
     ],
   );
+
+  void _editProfile() => showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (sheet) => Padding(
+      padding: EdgeInsets.only(
+        left: 16,
+        right: 16,
+        bottom: MediaQuery.viewInsetsOf(sheet).bottom + 16,
+      ),
+      child: SingleChildScrollView(
+        child: ProfileDetails(client: _db, onSaved: _loadHomeCity),
+      ),
+    ),
+  );
+
+  Widget _accountPage() {
+    final user = _db.auth.currentUser;
+    if (user == null) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.account_circle_outlined,
+                color: _ink(context),
+                size: 64,
+              ),
+              const SizedBox(height: 12),
+              const Text(
+                'Your Paw & Pal profile',
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: _openLogin,
+                child: const Text('Sign in or create account'),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+    final name = (_displayName ?? user.email ?? 'Pet parent').trim();
+    final initials = name
+        .split(RegExp(r'\s+'))
+        .where((s) => s.isNotEmpty)
+        .take(2)
+        .map((s) => s[0].toUpperCase())
+        .join();
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+      children: [
+        Text(
+          'Account',
+          style: TextStyle(
+            fontFamily: 'RedHatText',
+            fontSize: 28,
+            fontWeight: FontWeight.w800,
+            color: _ink(context),
+          ),
+        ),
+        const SizedBox(height: 16),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(18),
+            child: Row(
+              children: [
+                CircleAvatar(
+                  radius: 30,
+                  backgroundColor: mint,
+                  foregroundColor: forest,
+                  child: Text(
+                    initials,
+                    style: const TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Wrap(
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 8,
+                        children: [
+                          Text(
+                            name,
+                            style: const TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          _tag(
+                            _signedInRole == 'seller' ? 'Seller' : 'Pet Parent',
+                            mint,
+                          ),
+                        ],
+                      ),
+                      Text(
+                        user.email ?? '',
+                        style: TextStyle(
+                          color: _softInk(context),
+                          fontSize: 14,
+                        ),
+                      ),
+                      if ((_homeCity ?? '').isNotEmpty)
+                        Text(
+                          _homeCity!,
+                          style: TextStyle(
+                            color: _softInk(context),
+                            fontSize: 14,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        Card(
+          child: Column(
+            children: [
+              ListTile(
+                title: const Text(
+                  'Account details',
+                  style: TextStyle(fontWeight: FontWeight.w700),
+                ),
+                trailing: TextButton(
+                  onPressed: _editProfile,
+                  child: const Text('Edit'),
+                ),
+              ),
+              const Divider(height: 1),
+              _accountRow('Full name', name),
+              _accountRow('Email', user.email ?? '—'),
+              _accountRow(
+                'Phone',
+                _homePhone?.isNotEmpty == true ? _homePhone! : '—',
+              ),
+              _accountRow(
+                'Location',
+                _homeCity?.isNotEmpty == true ? _homeCity! : '—',
+                last: true,
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        Card(
+          child: Column(
+            children: [
+              _profileLink(Icons.favorite_border, 'Saved pets', _openSavedPets),
+              const Divider(height: 1),
+              _profileLink(
+                Icons.receipt_long_outlined,
+                'Orders & supplies',
+                _openOrders,
+              ),
+              const Divider(height: 1),
+              ListTile(
+                leading: Icon(Icons.language, color: _ink(context)),
+                title: const Text('Language'),
+                trailing: const _LanguageSwitch(),
+              ),
+            ],
+          ),
+        ),
+        if (_signedInRole == 'seller') ...[
+          const SizedBox(height: 12),
+          Card(
+            child: _profileLink(
+              Icons.storefront_outlined,
+              'Switch to selling',
+              _openSellerEntry,
+            ),
+          ),
+        ],
+        const SizedBox(height: 12),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Text('User account'),
+                const SizedBox(height: 8),
+                SizedBox(
+                  height: 48,
+                  child: FilledButton(
+                    onPressed: _signOut,
+                    style: FilledButton.styleFrom(
+                      backgroundColor: mint,
+                      foregroundColor: forest,
+                    ),
+                    child: const Text('Sign out'),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                SizedBox(
+                  height: 48,
+                  child: OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: const Color(0xFFA53C10),
+                      backgroundColor: const Color(0xFFFFEBE4),
+                      side: const BorderSide(color: Color(0xFFE7B7A6)),
+                    ),
+                    onPressed: () => showDialog<void>(
+                      context: context,
+                      builder: (dialog) => AlertDialog(
+                        title: const Text('Delete account'),
+                        content: const Text(
+                          'Account deletion is not available in this version. No data has been deleted.',
+                        ),
+                        actions: [
+                          TextButton(
+                            onPressed: () => Navigator.pop(dialog),
+                            child: const Text('Close'),
+                          ),
+                        ],
+                      ),
+                    ),
+                    child: const Text('Delete account'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        Card(
+          child: Column(
+            children: [
+              SwitchListTile(
+                title: const Text('Larger text'),
+                value: PawPalApp._of(context)._largeText,
+                onChanged: (v) => PawPalApp._of(context).setLargeText(v),
+              ),
+              SwitchListTile(
+                title: const Text('Dark mode'),
+                value: PawPalApp._of(context)._darkMode,
+                onChanged: (v) => PawPalApp._of(context).setDarkMode(v),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
 
   Widget _shopPage() {
     final filtered = _products
@@ -1904,7 +2414,7 @@ class _PawPalHomeState extends State<PawPalHome> {
         )
         .toList();
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 30),
+      padding: const EdgeInsets.fromLTRB(24, 16, 24, 30),
       children: [
         _catalogNotice(),
         Text('Pet store', style: TextStyle(color: _softInk(context))),
@@ -1934,40 +2444,209 @@ class _PawPalHomeState extends State<PawPalHome> {
     );
   }
 
-  Widget _cartPage() => _cart.isEmpty
-      ? const _EmptyState(
-          text: 'Your cart is empty. Explore pet supplies to add something.',
-        )
-      : ListView(
-          padding: const EdgeInsets.all(16),
+  Widget _productImage(Product product, double size) {
+    Widget fallback() => Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: _tint(context),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Icon(product.icon, color: _ink(context), size: size * .42),
+    );
+    if (product.image.isEmpty) return fallback();
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(14),
+      child: Image.network(
+        product.image,
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        errorBuilder: (_, _, _) => fallback(),
+      ),
+    );
+  }
+
+  void _changeCart(int key, int delta) => setState(() {
+    final next = (_cart[key] ?? 0) + delta;
+    if (next <= 0) {
+      _cart.remove(key);
+    } else {
+      _cart[key] = next;
+    }
+  });
+
+  Widget _cartPage() {
+    final entries = _cart.entries
+        .where((e) => e.key >= 0 && e.key < _products.length)
+        .toList();
+    final subtotal = entries.fold<int>(
+      0,
+      (sum, e) => sum + _price(_products[e.key]) * e.value,
+    );
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+      children: [
+        Row(
           children: [
-            for (final entry in _cart.entries.toList())
-              if (entry.key < _products.length)
-                Card(
-                  child: ListTile(
-                    title: Text(_products[entry.key].name),
-                    subtitle: Text(
-                      '₹${_price(_products[entry.key])} · Qty ${entry.value}',
-                    ),
-                    trailing: IconButton(
-                      tooltip: 'Remove',
-                      onPressed: () => setState(() => _cart.remove(entry.key)),
-                      icon: const Icon(Icons.delete_outline),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Your cart',
+                    style: TextStyle(
+                      fontSize: 32,
+                      fontWeight: FontWeight.w800,
+                      color: _ink(context),
                     ),
                   ),
-                ),
-            const SizedBox(height: 12),
-            FilledButton(
-              onPressed: () => _go(6),
-              child: const Text('Browse supplies'),
+                  Text(
+                    entries.isEmpty
+                        ? 'No items yet'
+                        : '$_cartCount items in your cart',
+                    style: TextStyle(color: _softInk(context)),
+                  ),
+                ],
+              ),
             ),
+            if (entries.isNotEmpty)
+              TextButton(
+                onPressed: () => setState(_cart.clear),
+                child: const Text('Clear'),
+              ),
           ],
-        );
+        ),
+        const SizedBox(height: 18),
+        if (entries.isEmpty) ...[
+          _EmptyState(
+            text:
+                'Your cart is empty. Explore pet food, toys and essentials for your companion.',
+          ),
+          FilledButton.icon(
+            onPressed: () => _go(6),
+            icon: const Icon(Icons.shopping_bag_outlined),
+            label: const Text('Explore shop'),
+          ),
+        ] else ...[
+          for (final entry in entries)
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _productImage(_products[entry.key], 72),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            _products[entry.key].name,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w700,
+                              fontSize: 16,
+                            ),
+                          ),
+                          Text(
+                            _products[entry.key].category,
+                            style: TextStyle(
+                              color: _softInk(context),
+                              fontSize: 13,
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            '₹${_price(_products[entry.key])}',
+                            style: TextStyle(
+                              color: _ink(context),
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              IconButton(
+                                tooltip: 'Remove one',
+                                onPressed: () => _changeCart(entry.key, -1),
+                                icon: const Icon(Icons.remove_circle_outline),
+                              ),
+                              Text(entry.value.toString()),
+                              IconButton(
+                                tooltip: 'Add one',
+                                onPressed: () => _changeCart(entry.key, 1),
+                                icon: const Icon(Icons.add_circle_outline),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          const SizedBox(height: 16),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                children: [
+                  Row(
+                    children: [
+                      const Expanded(child: Text('Subtotal')),
+                      Text('₹$subtotal'),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      const Expanded(child: Text('Delivery')),
+                      Text(
+                        'At checkout',
+                        style: TextStyle(color: _softInk(context)),
+                      ),
+                    ],
+                  ),
+                  const Divider(height: 28),
+                  Row(
+                    children: [
+                      const Expanded(
+                        child: Text(
+                          'Items total',
+                          style: TextStyle(fontWeight: FontWeight.w800),
+                        ),
+                      ),
+                      Text(
+                        '₹$subtotal',
+                        style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w800,
+                          color: _ink(context),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            onPressed: () => _message('Checkout is not connected yet.'),
+            icon: const Icon(Icons.arrow_forward),
+            label: const Text('Proceed to checkout'),
+          ),
+        ],
+      ],
+    );
+  }
 
   Widget _healthPage() => BuyerHealthPage(client: _db, embedded: true);
 
   Widget _carePage() => ListView(
-    padding: const EdgeInsets.fromLTRB(20, 8, 20, 30),
+    padding: const EdgeInsets.fromLTRB(24, 16, 24, 30),
     children: [
       Text(
         'Verified local providers',
@@ -2043,7 +2722,10 @@ class _PawPalHomeState extends State<PawPalHome> {
     ],
   );
 
-  Widget _searchField(String hint) => TextField(
+  Widget _searchField(String hint) => TextFormField(
+    key: ValueKey(hint),
+    initialValue: _search,
+    textInputAction: TextInputAction.search,
     decoration: InputDecoration(
       hintText: hint,
       prefixIcon: const Icon(Icons.search),
@@ -2051,15 +2733,21 @@ class _PawPalHomeState extends State<PawPalHome> {
       fillColor: Colors.white,
       contentPadding: const EdgeInsets.symmetric(vertical: 14),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(28),
         borderSide: BorderSide(color: _outline(context)),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(28),
         borderSide: BorderSide(color: _outline(context)),
       ),
     ),
     onChanged: (value) => setState(() => _search = value),
+    onFieldSubmitted: (value) {
+      if (_tab == 0) {
+        _go(1);
+        setState(() => _search = value.trim());
+      }
+    },
   );
 
   Widget _sectionTitle(String title, {VoidCallback? onTap}) => Row(
@@ -2108,78 +2796,6 @@ class _PawPalHomeState extends State<PawPalHome> {
         ),
       );
 
-  Widget _featuredPet(PetListing pet) => SizedBox(
-    width: 166,
-    child: Card(
-      clipBehavior: Clip.antiAlias,
-      margin: const EdgeInsets.only(right: 10),
-      child: InkWell(
-        onTap: () => _showPet(pet),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _PetAvatar(
-              url: pet.photo,
-              size: 112,
-              radius: 0,
-              width: double.infinity,
-            ),
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    pet.name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontWeight: FontWeight.w700),
-                  ),
-                  const SizedBox(height: 3),
-                  Text(
-                    pet.price,
-                    style: TextStyle(
-                      color: _ink(context),
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    ),
-  );
-
-  Widget _careShortcut(IconData icon, String label, VoidCallback onTap) =>
-      Expanded(
-        child: Card(
-          child: InkWell(
-            borderRadius: BorderRadius.circular(20),
-            onTap: onTap,
-            child: Padding(
-              padding: const EdgeInsets.all(14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(icon, color: _ink(context)),
-                  const SizedBox(height: 12),
-                  Text(
-                    label,
-                    style: const TextStyle(fontWeight: FontWeight.w700),
-                  ),
-                  Text(
-                    'Local care and reminders',
-                    style: TextStyle(color: _softInk(context), fontSize: 12),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      );
-
   Widget _choiceChips(
     List<String> options,
     String selected,
@@ -2206,101 +2822,117 @@ class _PawPalHomeState extends State<PawPalHome> {
     ),
   );
 
-  Widget _petListingCard(PetListing pet) => Card(
-    clipBehavior: Clip.antiAlias,
-    margin: const EdgeInsets.only(top: 12),
-    child: InkWell(
-      onTap: () => _showPet(pet),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Stack(
-            children: [
-              _PetAvatar(
-                url: pet.photo,
-                size: 190,
-                radius: 0,
-                width: double.infinity,
-              ),
-              Positioned(
-                left: 12,
-                top: 12,
-                child: _tag(
-                  pet.verified ? '✓ Verified seller' : 'Seller',
-                  pet.verified ? mint : Colors.white,
-                ),
-              ),
-              Positioned(
-                right: 12,
-                top: 12,
-                child: _tag(pet.kind, Colors.white),
-              ),
-            ],
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+  Widget _petListingCard(PetListing pet) {
+    final saved = pet.id != null && _favorites.contains(pet.id);
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      margin: const EdgeInsets.only(top: 12),
+      child: InkWell(
+        onTap: () => _showPet(pet),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Stack(
               children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        pet.name,
-                        style: const TextStyle(
-                          fontSize: 19,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                    ),
-                    IconButton(
-                      onPressed: () => setState(
-                        () => _favorites.contains(pet.name)
-                            ? _favorites.remove(pet.name)
-                            : _favorites.add(pet.name),
-                      ),
-                      icon: Icon(
-                        _favorites.contains(pet.name)
-                            ? Icons.favorite
-                            : Icons.favorite_border,
-                        color: coral,
-                      ),
-                    ),
-                  ],
+                _PetAvatar(
+                  url: pet.photo,
+                  size: 184,
+                  radius: 0,
+                  width: double.infinity,
                 ),
-                Text(
-                  '${pet.breed} · ${pet.age}',
-                  style: TextStyle(color: _softInk(context)),
-                ),
-                const SizedBox(height: 6),
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 4,
-                  children: [
-                    if (pet.vaccinated) _tag('Vaccinated', mint),
-                    if (pet.hasPedigree) _tag('Pedigree papers', mint),
-                  ],
-                ),
-                Text(
-                  '${pet.area}, Visakhapatnam · ${pet.seller}',
-                  style: TextStyle(color: _softInk(context), fontSize: 13),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  pet.price,
-                  style: TextStyle(
-                    color: _ink(context),
-                    fontSize: 20,
-                    fontWeight: FontWeight.w800,
+                Positioned(
+                  top: 12,
+                  left: 12,
+                  child: _tag(
+                    pet.verified ? '✓ Verified seller' : 'Seller',
+                    pet.verified ? mint : Colors.white,
                   ),
+                ),
+                Positioned(
+                  top: 12,
+                  right: 12,
+                  child: _tag(pet.kind, Colors.white),
                 ),
               ],
             ),
-          ),
-        ],
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          pet.name,
+                          style: const TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: saved ? 'Remove saved pet' : 'Save pet',
+                        onPressed: () => _toggleFavorite(pet),
+                        icon: Icon(
+                          saved ? Icons.favorite : Icons.favorite_border,
+                          color: coral,
+                        ),
+                      ),
+                    ],
+                  ),
+                  Text(
+                    '${pet.breed} · ${pet.age}',
+                    style: TextStyle(color: _softInk(context)),
+                  ),
+                  const SizedBox(height: 5),
+                  Text(
+                    [
+                      pet.area,
+                      pet.seller,
+                    ].where((v) => v.isNotEmpty).join(' · '),
+                    style: TextStyle(color: _softInk(context), fontSize: 13),
+                  ),
+                  if (pet.vaccinated || pet.hasPedigree) ...[
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 6,
+                      children: [
+                        if (pet.vaccinated) _tag('Vaccinated', mint),
+                        if (pet.hasPedigree) _tag('Pedigree papers', mint),
+                      ],
+                    ),
+                  ],
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          pet.price,
+                          style: TextStyle(
+                            color: _ink(context),
+                            fontWeight: FontWeight.w800,
+                            fontSize: 21,
+                          ),
+                        ),
+                      ),
+                      FilledButton.tonalIcon(
+                        onPressed: () => _startChat(pet, fromSheet: false),
+                        icon: const Icon(Icons.chat_bubble_outline),
+                        label: Text(
+                          pet.kind == 'Adopt' ? 'Inquire' : 'Message',
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 
   Widget _tag(String text, Color color) => DecoratedBox(
     decoration: BoxDecoration(
@@ -2537,106 +3169,7 @@ class _PawPalHomeState extends State<PawPalHome> {
     );
   }
 
-  void _openCart() {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      builder: (context) {
-        final total = _cart.entries.fold<int>(
-          0,
-          (sum, entry) => sum + _price(_products[entry.key]) * entry.value,
-        );
-        return StatefulBuilder(
-          builder: (context, refresh) => SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Row(
-                    children: [
-                      const Expanded(
-                        child: Text(
-                          'Your cart',
-                          style: TextStyle(
-                            fontSize: 23,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                      ),
-                      Text(
-                        '₹$total',
-                        style: TextStyle(
-                          fontSize: 20,
-                          color: _ink(context),
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  if (_cart.isEmpty)
-                    Padding(
-                      padding: EdgeInsets.all(30),
-                      child: Text(
-                        'Your cart is empty. Add something your pet will love.',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(color: _softInk(context)),
-                      ),
-                    ),
-                  for (final entry in _cart.entries.toList())
-                    ListTile(
-                      title: Text(_products[entry.key].name, maxLines: 2),
-                      subtitle: Text('₹${_price(_products[entry.key])} each'),
-                      trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          IconButton(
-                            onPressed: () => setState(() {
-                              if (entry.value <= 1) {
-                                _cart.remove(entry.key);
-                              } else {
-                                _cart[entry.key] = entry.value - 1;
-                              }
-                              refresh(() {});
-                            }),
-                            icon: const Icon(Icons.remove_circle_outline),
-                          ),
-                          Text('${entry.value}'),
-                          IconButton(
-                            onPressed: () => setState(() {
-                              _cart[entry.key] = entry.value + 1;
-                              refresh(() {});
-                            }),
-                            icon: const Icon(Icons.add_circle_outline),
-                          ),
-                        ],
-                      ),
-                    ),
-                  const SizedBox(height: 10),
-                  SizedBox(
-                    width: double.infinity,
-                    child: FilledButton(
-                      onPressed: () {
-                        Navigator.pop(context);
-                        _message(
-                          _cart.isEmpty
-                              ? 'Add something to your cart first'
-                              : 'Checkout is a demo',
-                        );
-                      },
-                      child: const Text('Continue to checkout'),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
+  void _openCart() => _go(3);
 
   void _bookService(String service) {
     showModalBottomSheet<void>(

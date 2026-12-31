@@ -1127,84 +1127,229 @@ class ConversationList extends StatefulWidget {
     super.key,
     required this.client,
     required this.seller,
+    this.onBrowse,
   });
   final SupabaseClient client;
   final bool seller;
+  final VoidCallback? onBrowse;
 
   @override
   State<ConversationList> createState() => _ConversationListState();
 }
 
 class _ConversationListState extends State<ConversationList> {
+  final _search = TextEditingController();
+  String _query = '';
   late Future<List<Map<String, dynamic>>> _conversations = _load();
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
 
   Future<List<Map<String, dynamic>>> _load() async {
     final user = widget.client.auth.currentUser;
     if (user == null) return [];
+    String column = 'buyer_id';
+    String id = user.id;
     if (widget.seller) {
       final seller = await widget.client
           .from('seller_profiles')
           .select('id')
           .eq('owner_id', user.id)
-          .single();
-      return await widget.client
-          .from('conversations')
-          .select('id,listing_id,last_message_at,pet_listings(title)')
-          .eq('seller_id', seller['id'])
-          .order('last_message_at', ascending: false);
+          .maybeSingle();
+      if (seller == null) return [];
+      column = 'seller_id';
+      id = seller['id'] as String;
     }
     return await widget.client
         .from('conversations')
-        .select('id,listing_id,last_message_at,pet_listings(title)')
-        .eq('buyer_id', user.id)
-        .order('last_message_at', ascending: false);
+        .select(
+          'id,listing_id,last_message_at,pet_listings(title,image_urls),seller_profiles(business_name,verification),messages(body,created_at)',
+        )
+        .eq(column, id)
+        .order('last_message_at', ascending: false)
+        .order('created_at', ascending: false, referencedTable: 'messages')
+        .limit(1, referencedTable: 'messages');
+  }
+
+  Widget _conversationAvatar(Map<String, dynamic> row, String name) {
+    final urls = row['pet_listings']?['image_urls'] as List? ?? [];
+    final url = urls.whereType<String>().where((v) => v.isNotEmpty).firstOrNull;
+    return CircleAvatar(
+      radius: 27,
+      backgroundImage: url == null ? null : NetworkImage(url),
+      child: url == null
+          ? Text(name.isEmpty ? '?' : name[0].toUpperCase())
+          : null,
+    );
+  }
+
+  String _date(dynamic value) {
+    final date = DateTime.tryParse(value?.toString() ?? '')?.toLocal();
+    if (date == null) return '';
+    final now = DateTime.now();
+    if (date.year == now.year &&
+        date.month == now.month &&
+        date.day == now.day) {
+      return '${date.hour.toString().padLeft(2, '0')}:${date.minute.toString().padLeft(2, '0')}';
+    }
+    return '${date.day}/${date.month}';
   }
 
   @override
-  Widget build(
-    BuildContext context,
-  ) => FutureBuilder<List<Map<String, dynamic>>>(
-    future: _conversations,
-    builder: (context, snapshot) {
-      if (snapshot.connectionState == ConnectionState.waiting) {
-        return const LinearProgressIndicator();
-      }
-      if (snapshot.hasError) {
-        return Center(
-          child: TextButton(
-            onPressed: () => setState(() => _conversations = _load()),
-            child: const Text('Could not load chats. Retry'),
-          ),
-        );
-      }
-      final rows = snapshot.data ?? [];
-      if (rows.isEmpty) {
-        return const Center(child: Text('No chats yet. Find a pet you love.'));
-      }
-      return ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          for (final row in rows)
-            Card(
-              child: ListTile(
-                leading: const Icon(Icons.chat_bubble_outline),
-                title: Text(
-                  row['pet_listings']?['title'] as String? ?? 'Conversation',
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Messages',
+              style: Theme.of(
+                context,
+              ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 4),
+            const Text('Direct conversations with verified sellers'),
+            const SizedBox(height: 16),
+            TextField(
+              controller: _search,
+              onChanged: (value) =>
+                  setState(() => _query = value.trim().toLowerCase()),
+              decoration: const InputDecoration(
+                hintText: 'Search sellers or pets',
+                filled: true,
+                fillColor: Colors.white,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.all(Radius.circular(28)),
                 ),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => ConversationPage(
-                      client: widget.client,
-                      id: row['id'] as String,
-                    ),
-                  ),
-                ),
+                prefixIcon: Icon(Icons.search),
               ),
             ),
-        ],
-      );
-    },
+          ],
+        ),
+      ),
+      Expanded(
+        child: FutureBuilder<List<Map<String, dynamic>>>(
+          future: _conversations,
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            if (snapshot.hasError) {
+              return Center(
+                child: TextButton(
+                  onPressed: () => setState(() => _conversations = _load()),
+                  child: const Text('Could not load chats. Retry'),
+                ),
+              );
+            }
+            final rows = (snapshot.data ?? []).where((row) {
+              final name =
+                  row['seller_profiles']?['business_name']?.toString() ?? '';
+              final title = row['pet_listings']?['title']?.toString() ?? '';
+              final messages = row['messages'] as List? ?? [];
+              final body = messages.isEmpty
+                  ? ''
+                  : messages.first['body']?.toString() ?? '';
+              return '$name $title $body'.toLowerCase().contains(_query);
+            }).toList();
+            if (rows.isEmpty) {
+              return Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.forum_outlined, size: 48),
+                      const SizedBox(height: 12),
+                      Text(
+                        _query.isEmpty
+                            ? 'No chats yet'
+                            : 'No matching conversations',
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      const SizedBox(height: 8),
+                      if (_query.isEmpty && widget.onBrowse != null)
+                        FilledButton(
+                          onPressed: widget.onBrowse,
+                          child: const Text('Browse pets'),
+                        ),
+                    ],
+                  ),
+                ),
+              );
+            }
+            return ListView.separated(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              itemCount: rows.length,
+              separatorBuilder: (_, _) => const SizedBox(height: 8),
+              itemBuilder: (context, index) {
+                final row = rows[index];
+                final seller = row['seller_profiles'] as Map?;
+                final title =
+                    row['pet_listings']?['title']?.toString() ?? 'Conversation';
+                final name = widget.seller
+                    ? title
+                    : seller?['business_name']?.toString() ?? title;
+                final messages = row['messages'] as List? ?? [];
+                final body = messages.isEmpty
+                    ? title
+                    : messages.first['body']?.toString() ?? title;
+                return Card(
+                  margin: EdgeInsets.zero,
+                  child: ListTile(
+                    contentPadding: const EdgeInsets.all(14),
+                    leading: _conversationAvatar(row, name),
+                    title: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            name,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                        if (!widget.seller &&
+                            seller?['verification'] == 'verified')
+                          const Padding(
+                            padding: EdgeInsets.only(right: 6),
+                            child: Icon(Icons.verified, size: 16),
+                          ),
+                        Text(
+                          _date(row['last_message_at']),
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ],
+                    ),
+                    subtitle: Text(
+                      body,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    onTap: () async {
+                      await Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => ConversationPage(
+                            client: widget.client,
+                            id: row['id'] as String,
+                          ),
+                        ),
+                      );
+                      if (mounted) setState(() => _conversations = _load());
+                    },
+                  ),
+                );
+              },
+            );
+          },
+        ),
+      ),
+    ],
   );
 }
 
